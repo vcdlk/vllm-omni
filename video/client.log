@@ -1,0 +1,43 @@
+10:56:18 INFO [Health check] GET http://127.0.0.1:18200/health
+10:56:18 INFO [Passed] {"case": "server_ready", "model": "Erland/tiny-wan2.2-t2v-a14b-debug"}
+10:56:18 INFO [Submit] POST /v1/videos/jobs | size=64x64 frames=5 fps=8 steps=1
+10:56:18 INFO [Submit response] HTTP 200 | elapsed=0.006 s
+10:56:18 INFO [Job created] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | status=queued | Submission connection closed
+10:56:18 INFO [Poll] GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 | job_id=video_gen_ee2987beacb64bb59f95c2901179d192
+10:56:18 INFO [Job status] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+10:56:18 INFO [Job status] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
+10:56:19 INFO [Job status] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | HTTP 200 | status=completed progress=100 | poll=4 elapsed=0.32 s
+10:56:19 INFO [Generation complete] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | Ready to download
+10:56:19 INFO [Download] GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192/content | job_id=video_gen_ee2987beacb64bb59f95c2901179d192
+10:56:19 INFO [Download response] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | HTTP 200 | type=video/mp4 bytes=9807 | elapsed=0.003 s
+10:56:19 INFO [Video decoded] size=[64, 64] frames=5 fps=8.0 duration=0.625 s
+10:56:19 INFO [Saved] /results/video/video.mp4 | First frame: /results/video/video-first-frame.png
+10:56:19 INFO [Download] GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192/content | job_id=video_gen_ee2987beacb64bb59f95c2901179d192
+10:56:19 INFO [Download response] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | HTTP 200 | type=video/mp4 bytes=9807 | elapsed=0.001 s
+10:56:19 INFO [Legacy API] GET /v1/videos/video_gen_ee2987beacb64bb59f95c2901179d192 and download via legacy route
+10:56:19 INFO [Passed] {"case": "video_and_closed_submit_connection", "file": "/results/video/video.mp4", "preview": "/results/video/video-first-frame.png", "size": [64, 64], "frames": 5, "fps": 8.0, "duration_seconds": 0.625, "bytes": 9807, "sha256": "93ed0838392512c0d7fc563a2dac07d02aedd9df0983f76e16953eab8c262f47"}
+10:56:19 INFO [Delete] DELETE /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 | job_id=video_gen_ee2987beacb64bb59f95c2901179d192
+10:56:19 INFO [Delete response] job_id=video_gen_ee2987beacb64bb59f95c2901179d192 | HTTP 200
+10:56:19 INFO [Passed] {"case": "completed_job_deletion"}
+10:56:19 INFO [Submit] POST /v1/videos/jobs | size=64x64 frames=5 fps=8 steps=1
+10:56:19 INFO [Submit response] HTTP 200 | elapsed=0.004 s
+10:56:19 INFO [Job created] job_id=video_gen_62b5efd3c67446f89e06ed286fb4902a | status=queued | Submission connection closed
+10:56:19 INFO [Cancellation] job_id=video_gen_62b5efd3c67446f89e06ed286fb4902a | status=queued
+10:56:19 INFO [Delete] DELETE /v1/videos/jobs/video_gen_62b5efd3c67446f89e06ed286fb4902a | job_id=video_gen_62b5efd3c67446f89e06ed286fb4902a
+10:56:19 INFO [Delete response] job_id=video_gen_62b5efd3c67446f89e06ed286fb4902a | HTTP 200
+10:56:19 INFO [Passed] {"case": "job_cancellation", "status_before_delete": "queued", "skipped": false}
+10:56:19 INFO [Synchronous generation] POST /v1/videos/sync
+10:56:19 INFO [Video decoded] size=[64, 64] frames=5 fps=8.0 duration=0.625 s
+10:56:19 INFO [Saved] /results/video/synchronous.mp4 | First frame: /results/video/synchronous-first-frame.png
+10:56:19 INFO [Passed] {"case": "synchronous_video", "file": "/results/video/synchronous.mp4", "preview": "/results/video/synchronous-first-frame.png", "size": [64, 64], "frames": 5, "fps": 8.0, "duration_seconds": 0.625, "bytes": 9807, "sha256": "93ed0838392512c0d7fc563a2dac07d02aedd9df0983f76e16953eab8c262f47"}
+10:56:19 INFO [Submit] POST /v1/videos/jobs | size=64x64 frames=5 fps=8 steps=1
+10:56:19 INFO [Submit response] HTTP 200 | elapsed=0.004 s
+10:56:19 INFO [Job created] job_id=video_gen_73bb0f0c11c54ff0bb122608e53102c3 | status=queued | Submission connection closed
+10:56:19 INFO [Poll] GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 | job_id=video_gen_73bb0f0c11c54ff0bb122608e53102c3
+10:56:19 INFO [Job status] job_id=video_gen_73bb0f0c11c54ff0bb122608e53102c3 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+10:56:19 INFO [Job status] job_id=video_gen_73bb0f0c11c54ff0bb122608e53102c3 | HTTP 200 | status=completed progress=100 | poll=2 elapsed=0.11 s
+10:56:19 INFO [Generation complete] job_id=video_gen_73bb0f0c11c54ff0bb122608e53102c3 | Ready to download
+10:56:19 INFO [Expiration] job_id=video_gen_73bb0f0c11c54ff0bb122608e53102c3 | expires_at=1797303389
+10:56:30 INFO [Passed] {"case": "ttl_expiration"}
+10:56:30 INFO [Cleanup] Cleaning up 3 jobs from this run
+10:56:30 INFO [Report saved] /results/video/report.json

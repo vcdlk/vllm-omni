@@ -1,0 +1,44 @@
+10:56:02 INFO [Health check] GET http://127.0.0.1:18198/health
+10:56:02 INFO [Passed] {"case": "server_ready", "model": "OpenMOSS-Team/MOSS-TTS-Nano"}
+10:56:02 INFO [Submit] POST /v1/audio/speech/jobs | text=Hello, this is an asynchronous speech generation test. | voice=None format=wav
+10:56:02 INFO [Submit response] HTTP 200 | elapsed=0.004 s
+10:56:02 INFO [Job created] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | status=queued | Submission connection closed
+10:56:02 INFO [Poll] GET /v1/audio/speech/jobs/speech-46ddbd33d113425e8a0322c3c6bf9e5c | job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c
+10:56:02 INFO [Job status] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | HTTP 200 | status=in_progress progress=0 | poll=1 elapsed=0.00 s
+10:56:03 INFO [Job status] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | HTTP 200 | status=in_progress progress=0 | poll=11 elapsed=1.05 s
+10:56:04 INFO [Job status] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | HTTP 200 | status=completed progress=100 | poll=21 elapsed=2.09 s
+10:56:04 INFO [Generation complete] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | Ready to download
+10:56:04 INFO [Download] GET /v1/audio/speech/jobs/speech-46ddbd33d113425e8a0322c3c6bf9e5c/content | job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c
+10:56:04 INFO [Download response] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | HTTP 200 | type=audio/wav bytes=322604 | elapsed=0.002 s
+10:56:04 INFO [Saved] /results/speech/speech.wav
+10:56:04 INFO [Audio] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | rate=48000 Hz channels=1 duration=3.360 s | headers={"x-vllm-omni-input-tokens": "14", "x-vllm-omni-output-tokens": "22", "x-vllm-omni-total-tokens": "36", "x-vllm-omni-input-text-tokens": "14", "x-vllm-omni-input-audio-tokens": "0", "x-audio-sample-rate": "48000", "x-audio-channels": "1", "x-audio-duration-seconds": "3.360", "access-control-expose-headers": "X-Audio-Sample-Rate, X-Audio-Channels, X-Audio-Duration-Seconds"}
+10:56:04 INFO [Download] GET /v1/audio/speech/jobs/speech-46ddbd33d113425e8a0322c3c6bf9e5c/content | job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c
+10:56:04 INFO [Download response] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | HTTP 200 | type=audio/wav bytes=322604 | elapsed=0.001 s
+10:56:04 INFO [Passed] {"case": "speech_and_closed_submit_connection", "file": "/results/speech/speech.wav", "format": "WAV", "sample_rate": 48000, "channels": 1, "frames": 161280, "duration_seconds": 3.36, "bytes": 322604, "sha256": "cec2f5e68adbfcd60a572c9f3172ad5d859d48da1eeae934cf27e660d4a4b756"}
+10:56:04 INFO [Delete] DELETE /v1/audio/speech/jobs/speech-46ddbd33d113425e8a0322c3c6bf9e5c | job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c
+10:56:04 INFO [Delete response] job_id=speech-46ddbd33d113425e8a0322c3c6bf9e5c | HTTP 200
+10:56:04 INFO [Passed] {"case": "completed_job_deletion"}
+10:56:04 INFO [Submit] POST /v1/audio/speech/jobs | text=Hello, this is an asynchronous speech generation test. | voice=None format=wav
+10:56:04 INFO [Submit response] HTTP 200 | elapsed=0.003 s
+10:56:04 INFO [Job created] job_id=speech-5dbb5388d147472fa19d3bd0cc5f2420 | status=queued | Submission connection closed
+10:56:04 INFO [Cancellation] Checking status for job_id=speech-5dbb5388d147472fa19d3bd0cc5f2420
+10:56:04 INFO [Cancellation] job_id=speech-5dbb5388d147472fa19d3bd0cc5f2420 | status=in_progress, sending DELETE
+10:56:04 INFO [Delete] DELETE /v1/audio/speech/jobs/speech-5dbb5388d147472fa19d3bd0cc5f2420 | job_id=speech-5dbb5388d147472fa19d3bd0cc5f2420
+10:56:04 INFO [Delete response] job_id=speech-5dbb5388d147472fa19d3bd0cc5f2420 | HTTP 200
+10:56:04 INFO [Passed] {"case": "job_cancellation", "status_before_delete": "in_progress"}
+10:56:04 INFO [Synchronous generation] POST /v1/audio/speech
+10:56:06 INFO [Saved] /results/speech/synchronous.wav
+10:56:06 INFO [Passed] {"case": "synchronous_speech_regression", "file": "/results/speech/synchronous.wav", "format": "WAV", "sample_rate": 48000, "channels": 1, "frames": 161280, "duration_seconds": 3.36, "bytes": 322604, "sha256": "cec2f5e68adbfcd60a572c9f3172ad5d859d48da1eeae934cf27e660d4a4b756"}
+10:56:06 INFO [Submit] POST /v1/audio/speech/jobs | text=Hello, this is an asynchronous speech generation test. | voice=None format=wav
+10:56:06 INFO [Submit response] HTTP 200 | elapsed=0.003 s
+10:56:06 INFO [Job created] job_id=speech-de26a2a84fac42258f9996f38a77d901 | status=queued | Submission connection closed
+10:56:06 INFO [Poll] GET /v1/audio/speech/jobs/speech-de26a2a84fac42258f9996f38a77d901 | job_id=speech-de26a2a84fac42258f9996f38a77d901
+10:56:06 INFO [Job status] job_id=speech-de26a2a84fac42258f9996f38a77d901 | HTTP 200 | status=in_progress progress=0 | poll=1 elapsed=0.00 s
+10:56:07 INFO [Job status] job_id=speech-de26a2a84fac42258f9996f38a77d901 | HTTP 200 | status=in_progress progress=0 | poll=11 elapsed=1.04 s
+10:56:08 INFO [Job status] job_id=speech-de26a2a84fac42258f9996f38a77d901 | HTTP 200 | status=completed progress=100 | poll=18 elapsed=1.76 s
+10:56:08 INFO [Generation complete] job_id=speech-de26a2a84fac42258f9996f38a77d901 | Ready to download
+10:56:08 INFO [Expiration] job_id=speech-de26a2a84fac42258f9996f38a77d901 | Waiting for TTL cleanup
+10:56:18 INFO [Passed] {"case": "ttl_expiration"}
+ALL_SPEECH_CHECKS_PASSED
+10:56:18 INFO [Cleanup] Cleaning up 3 jobs from this run
+10:56:18 INFO [Report saved] /results/speech/report.json

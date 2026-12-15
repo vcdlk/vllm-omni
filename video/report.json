@@ -1,0 +1,163 @@
+{
+  "base_url": "http://127.0.0.1:18200",
+  "cases": [
+    {
+      "case": "server_ready",
+      "model": "Erland/tiny-wan2.2-t2v-a14b-debug"
+    },
+    {
+      "case": "video_and_closed_submit_connection",
+      "file": "/results/video/video.mp4",
+      "preview": "/results/video/video-first-frame.png",
+      "size": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "fps": 8.0,
+      "duration_seconds": 0.625,
+      "bytes": 9807,
+      "sha256": "93ed0838392512c0d7fc563a2dac07d02aedd9df0983f76e16953eab8c262f47"
+    },
+    {
+      "case": "completed_job_deletion"
+    },
+    {
+      "case": "job_cancellation",
+      "status_before_delete": "queued",
+      "skipped": false
+    },
+    {
+      "case": "synchronous_video",
+      "file": "/results/video/synchronous.mp4",
+      "preview": "/results/video/synchronous-first-frame.png",
+      "size": [
+        64,
+        64
+      ],
+      "frames": 5,
+      "fps": 8.0,
+      "duration_seconds": 0.625,
+      "bytes": 9807,
+      "sha256": "93ed0838392512c0d7fc563a2dac07d02aedd9df0983f76e16953eab8c262f47"
+    },
+    {
+      "case": "ttl_expiration"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "video_gen_ee2987beacb64bb59f95c2901179d192",
+      "payload": {
+        "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
+        "prompt": "A small boat on a calm lake",
+        "size": "64x64",
+        "num_frames": 5,
+        "fps": 8,
+        "num_inference_steps": 1,
+        "guidance_scale": 1.0,
+        "seed": 42
+      },
+      "submit_seconds": 0.006486917001893744,
+      "result": {
+        "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
+        "prompt": "A small boat on a calm lake",
+        "id": "video_gen_ee2987beacb64bb59f95c2901179d192",
+        "object": "video",
+        "status": "completed",
+        "size": "64x64",
+        "progress": 100,
+        "seconds": "4",
+        "quality": "default",
+        "completed_at": 1797303379,
+        "created_at": 1797303378,
+        "remixed_from_video_id": null,
+        "error": null,
+        "media_type": "video/mp4",
+        "expires_at": 1797303389,
+        "file_name": "video_gen_ee2987beacb64bb59f95c2901179d192.mp4",
+        "inference_time_s": 0.3111375830048928,
+        "fps": 8.0,
+        "num_frames": 5,
+        "duration_s": 0.625,
+        "metrics": null,
+        "stage_durations": {
+          "queue_wait_ms": 0.6961669860174879,
+          "stage_0_gen_ms": 281.10941700288095
+        },
+        "peak_memory_mb": 2226.908515930176,
+        "action": null,
+        "lidar": null
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "video_gen_62b5efd3c67446f89e06ed286fb4902a",
+      "payload": {
+        "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
+        "prompt": "A small boat on a calm lake",
+        "size": "64x64",
+        "num_frames": 5,
+        "fps": 8,
+        "num_inference_steps": 1,
+        "guidance_scale": 1.0,
+        "seed": 42
+      },
+      "submit_seconds": 0.0036814170016441494
+    },
+    {
+      "id": "video_gen_73bb0f0c11c54ff0bb122608e53102c3",
+      "payload": {
+        "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
+        "prompt": "A small boat on a calm lake",
+        "size": "64x64",
+        "num_frames": 5,
+        "fps": 8,
+        "num_inference_steps": 1,
+        "guidance_scale": 1.0,
+        "seed": 42
+      },
+      "submit_seconds": 0.00401745799172204,
+      "result": {
+        "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
+        "prompt": "A small boat on a calm lake",
+        "id": "video_gen_73bb0f0c11c54ff0bb122608e53102c3",
+        "object": "video",
+        "status": "completed",
+        "size": "64x64",
+        "progress": 100,
+        "seconds": "4",
+        "quality": "default",
+        "completed_at": 1797303379,
+        "created_at": 1797303379,
+        "remixed_from_video_id": null,
+        "error": null,
+        "media_type": "video/mp4",
+        "expires_at": 1797303389,
+        "file_name": "video_gen_73bb0f0c11c54ff0bb122608e53102c3.mp4",
+        "inference_time_s": 0.018030999999609776,
+        "fps": 8.0,
+        "num_frames": 5,
+        "duration_s": 0.625,
+        "metrics": null,
+        "stage_durations": {
+          "queue_wait_ms": 0.2952490031020716,
+          "stage_0_gen_ms": 14.228667001589201
+        },
+        "peak_memory_mb": 2237.8773803710938,
+        "action": null,
+        "lidar": null
+      },
+      "observed_states": [
+        "queued",
+        "completed"
+      ]
+    }
+  ],
+  "passed": true,
+  "model": "Erland/tiny-wan2.2-t2v-a14b-debug"
+}

@@ -1,0 +1,141 @@
+{
+  "base_url": "http://127.0.0.1:18198",
+  "cases": [
+    {
+      "case": "server_ready",
+      "model": "OpenMOSS-Team/MOSS-TTS-Nano"
+    },
+    {
+      "case": "speech_and_closed_submit_connection",
+      "file": "/results/speech/speech.wav",
+      "format": "WAV",
+      "sample_rate": 48000,
+      "channels": 1,
+      "frames": 161280,
+      "duration_seconds": 3.36,
+      "bytes": 322604,
+      "sha256": "cec2f5e68adbfcd60a572c9f3172ad5d859d48da1eeae934cf27e660d4a4b756"
+    },
+    {
+      "case": "completed_job_deletion"
+    },
+    {
+      "case": "job_cancellation",
+      "status_before_delete": "in_progress"
+    },
+    {
+      "case": "synchronous_speech_regression",
+      "file": "/results/speech/synchronous.wav",
+      "format": "WAV",
+      "sample_rate": 48000,
+      "channels": 1,
+      "frames": 161280,
+      "duration_seconds": 3.36,
+      "bytes": 322604,
+      "sha256": "cec2f5e68adbfcd60a572c9f3172ad5d859d48da1eeae934cf27e660d4a4b756"
+    },
+    {
+      "case": "ttl_expiration"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "speech-46ddbd33d113425e8a0322c3c6bf9e5c",
+      "payload": {
+        "model": "OpenMOSS-Team/MOSS-TTS-Nano",
+        "input": "Hello, this is an asynchronous speech generation test.",
+        "response_format": "wav",
+        "stream": false,
+        "ref_audio": "file:///workspace/outputs/local-models-speech/reference.wav",
+        "ref_text": "Hello, this is a local speech model test."
+      },
+      "submit_seconds": 0.00442866601224523,
+      "result": {
+        "id": "speech-46ddbd33d113425e8a0322c3c6bf9e5c",
+        "object": "speech",
+        "model": "OpenMOSS-Team/MOSS-TTS-Nano",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303362,
+        "completed_at": 1797303364,
+        "expires_at": 1797303374,
+        "error": null,
+        "media_type": "audio/wav",
+        "output_format": "wav",
+        "file_name": "speech-46ddbd33d113425e8a0322c3c6bf9e5c.wav",
+        "inference_time_s": 2.0680506249918835,
+        "output_headers": {
+          "x-vllm-omni-input-tokens": "14",
+          "x-vllm-omni-output-tokens": "22",
+          "x-vllm-omni-total-tokens": "36",
+          "x-vllm-omni-input-text-tokens": "14",
+          "x-vllm-omni-input-audio-tokens": "0",
+          "x-audio-sample-rate": "48000",
+          "x-audio-channels": "1",
+          "x-audio-duration-seconds": "3.360",
+          "access-control-expose-headers": "X-Audio-Sample-Rate, X-Audio-Channels, X-Audio-Duration-Seconds"
+        }
+      },
+      "observed_states": [
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "speech-5dbb5388d147472fa19d3bd0cc5f2420",
+      "payload": {
+        "model": "OpenMOSS-Team/MOSS-TTS-Nano",
+        "input": "Hello, this is an asynchronous speech generation test.",
+        "response_format": "wav",
+        "stream": false,
+        "ref_audio": "file:///workspace/outputs/local-models-speech/reference.wav",
+        "ref_text": "Hello, this is a local speech model test."
+      },
+      "submit_seconds": 0.0033043330040527508
+    },
+    {
+      "id": "speech-de26a2a84fac42258f9996f38a77d901",
+      "payload": {
+        "model": "OpenMOSS-Team/MOSS-TTS-Nano",
+        "input": "Hello, this is an asynchronous speech generation test.",
+        "response_format": "wav",
+        "stream": false,
+        "ref_audio": "file:///workspace/outputs/local-models-speech/reference.wav",
+        "ref_text": "Hello, this is a local speech model test."
+      },
+      "submit_seconds": 0.0033320410002488643,
+      "result": {
+        "id": "speech-de26a2a84fac42258f9996f38a77d901",
+        "object": "speech",
+        "model": "OpenMOSS-Team/MOSS-TTS-Nano",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303366,
+        "completed_at": 1797303368,
+        "expires_at": 1797303378,
+        "error": null,
+        "media_type": "audio/wav",
+        "output_format": "wav",
+        "file_name": "speech-de26a2a84fac42258f9996f38a77d901.wav",
+        "inference_time_s": 1.7478544170007808,
+        "output_headers": {
+          "x-vllm-omni-input-tokens": "14",
+          "x-vllm-omni-output-tokens": "21",
+          "x-vllm-omni-total-tokens": "35",
+          "x-vllm-omni-input-text-tokens": "14",
+          "x-vllm-omni-input-audio-tokens": "0",
+          "x-audio-sample-rate": "48000",
+          "x-audio-channels": "1",
+          "x-audio-duration-seconds": "3.360",
+          "access-control-expose-headers": "X-Audio-Sample-Rate, X-Audio-Channels, X-Audio-Duration-Seconds"
+        }
+      },
+      "observed_states": [
+        "in_progress",
+        "completed"
+      ]
+    }
+  ],
+  "passed": true,
+  "model": "OpenMOSS-Team/MOSS-TTS-Nano"
+}

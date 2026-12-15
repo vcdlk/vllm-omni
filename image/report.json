@@ -1,0 +1,395 @@
+{
+  "base_url": "http://127.0.0.1:18196",
+  "cases": [
+    {
+      "case": "server_ready",
+      "model": "/workspace/outputs/omni-async-media/models/tiny-sd"
+    },
+    {
+      "case": "single_image_and_closed_submit_connection",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"
+    },
+    {
+      "case": "completed_job_deletion"
+    },
+    {
+      "case": "multiple_image_zip",
+      "images": [
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "fde8ce4d0eb72bd839380d7a196ea7d758c880da40497ad5a2bfdb1e8ce5a080"
+        },
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "0672ffcc0f5b99f92b7336b01e78e8667061286a10aa515a8607c1c770ce3566"
+        }
+      ]
+    },
+    {
+      "case": "b64_json_default_n1",
+      "images": [
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"
+        }
+      ]
+    },
+    {
+      "case": "b64_json_explicit_n1",
+      "images": [
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"
+        }
+      ]
+    },
+    {
+      "case": "b64_json_default_n2",
+      "images": [
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"
+        },
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "bae08d843b788af033f68b68f195b88012a857ae40a22ffc9f800b88a84bb05c"
+        }
+      ]
+    },
+    {
+      "case": "b64_json_explicit_n2",
+      "images": [
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"
+        },
+        {
+          "size": [
+            256,
+            256
+          ],
+          "format": "PNG",
+          "sha256": "bae08d843b788af033f68b68f195b88012a857ae40a22ffc9f800b88a84bb05c"
+        }
+      ]
+    },
+    {
+      "case": "invalid_submissions_and_unknown_id"
+    },
+    {
+      "case": "active_job_cancellation"
+    },
+    {
+      "case": "synchronous_image_regression",
+      "size": [
+        256,
+        256
+      ],
+      "format": "PNG",
+      "sha256": "d6a719c9daf7853a01335f1e3a08a2db1f15760db7d110962328ed473a57202b"
+    },
+    {
+      "case": "ttl_expiration"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "image-1ada3bceb8d64d43b2299776f18515ed",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 1,
+        "num_inference_steps": 4,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42,
+        "response_format": "file"
+      },
+      "submit_seconds": 0.003355249995365739,
+      "result": {
+        "id": "image-1ada3bceb8d64d43b2299776f18515ed",
+        "object": "image",
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303346,
+        "completed_at": 1797303347,
+        "expires_at": 1797303357,
+        "error": null,
+        "media_type": "image/png",
+        "output_format": null,
+        "file_name": "image-1ada3bceb8d64d43b2299776f18515ed.png",
+        "inference_time_s": 0.4279030839970801,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "image-b4b661a0a83a46608a6598f695bd2545",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 2,
+        "num_inference_steps": 2,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42,
+        "response_format": "file"
+      },
+      "submit_seconds": 0.003777541991439648,
+      "result": {
+        "id": "image-b4b661a0a83a46608a6598f695bd2545",
+        "object": "image",
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303347,
+        "completed_at": 1797303347,
+        "expires_at": 1797303357,
+        "error": null,
+        "media_type": "application/zip",
+        "output_format": null,
+        "file_name": "image-b4b661a0a83a46608a6598f695bd2545.zip",
+        "inference_time_s": 0.3854540409956826,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "image-f07005b09a384093a099a503ca6534a2",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 1,
+        "num_inference_steps": 4,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42
+      },
+      "submit_seconds": 0.004565041002933867,
+      "result": {
+        "id": "image-f07005b09a384093a099a503ca6534a2",
+        "object": "image",
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303347,
+        "completed_at": 1797303347,
+        "expires_at": 1797303357,
+        "error": null,
+        "media_type": "application/json",
+        "output_format": null,
+        "file_name": "image-f07005b09a384093a099a503ca6534a2.json",
+        "inference_time_s": 0.2783605830045417,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "image-1ba7814f8aa247d18f72e22f0581eae0",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 1,
+        "num_inference_steps": 4,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42,
+        "response_format": "b64_json"
+      },
+      "submit_seconds": 0.005320249998476356,
+      "result": {
+        "id": "image-1ba7814f8aa247d18f72e22f0581eae0",
+        "object": "image",
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303347,
+        "completed_at": 1797303348,
+        "expires_at": 1797303358,
+        "error": null,
+        "media_type": "application/json",
+        "output_format": null,
+        "file_name": "image-1ba7814f8aa247d18f72e22f0581eae0.json",
+        "inference_time_s": 0.27878675000101794,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "image-f0841244d6d744f091846e6f645c1d2a",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 2,
+        "num_inference_steps": 4,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42
+      },
+      "submit_seconds": 0.00504779200127814,
+      "result": {
+        "id": "image-f0841244d6d744f091846e6f645c1d2a",
+        "object": "image",
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303348,
+        "completed_at": 1797303348,
+        "expires_at": 1797303358,
+        "error": null,
+        "media_type": "application/json",
+        "output_format": null,
+        "file_name": "image-f0841244d6d744f091846e6f645c1d2a.json",
+        "inference_time_s": 0.5073569999949541,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "image-176f27690a0d4936927289179c319f06",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 2,
+        "num_inference_steps": 4,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42,
+        "response_format": "b64_json"
+      },
+      "submit_seconds": 0.003125582996290177,
+      "result": {
+        "id": "image-176f27690a0d4936927289179c319f06",
+        "object": "image",
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303348,
+        "completed_at": 1797303349,
+        "expires_at": 1797303359,
+        "error": null,
+        "media_type": "application/json",
+        "output_format": null,
+        "file_name": "image-176f27690a0d4936927289179c319f06.json",
+        "inference_time_s": 0.5144005409965757,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    },
+    {
+      "id": "image-40bd7ce3670d4d5b8c54f77990c79885",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 1,
+        "num_inference_steps": 8,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42
+      },
+      "submit_seconds": 0.005813875002786517
+    },
+    {
+      "id": "image-bb0ac5a92c7246e38ddb8b32817189d7",
+      "payload": {
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "prompt": "A small red cabin beside a blue lake, green pine trees, sunny day, watercolor painting",
+        "size": "256x256",
+        "n": 1,
+        "num_inference_steps": 1,
+        "guidance_scale": 7.5,
+        "generator_device": "cpu",
+        "seed": 42
+      },
+      "submit_seconds": 0.006419375000405125,
+      "result": {
+        "id": "image-bb0ac5a92c7246e38ddb8b32817189d7",
+        "object": "image",
+        "model": "/workspace/outputs/omni-async-media/models/tiny-sd",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797303349,
+        "completed_at": 1797303350,
+        "expires_at": 1797303360,
+        "error": null,
+        "media_type": "application/json",
+        "output_format": null,
+        "file_name": "image-bb0ac5a92c7246e38ddb8b32817189d7.json",
+        "inference_time_s": 0.15040204199613072,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "in_progress",
+        "completed"
+      ]
+    }
+  ],
+  "passed": true,
+  "model": "/workspace/outputs/omni-async-media/models/tiny-sd"
+}
