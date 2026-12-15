@@ -1,0 +1,36 @@
+11:14:40 INFO [Health check] GET http://127.0.0.1:18201/health
+11:14:40 INFO [Passed] {"case": "server_ready", "model": "/results/tiny-stable-audio"}
+11:14:40 INFO [Submit] POST /v1/audio/generate/jobs | {"model": "/results/tiny-stable-audio", "input": "Gentle rain in a quiet forest", "audio_length": 4, "response_format": "wav", "num_inference_steps": 4}
+11:14:40 INFO [Submit response] HTTP 200 | elapsed=0.003 s
+11:14:40 INFO [Job created] job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | status=queued | Submission connection closed
+11:14:40 INFO [Poll] GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4
+11:14:40 INFO [Job status] job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:14:40 INFO [Job status] job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | HTTP 200 | status=completed progress=100 | poll=2 elapsed=0.10 s
+11:14:40 INFO [Generation complete] job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | Ready to download
+11:14:40 INFO [Download] GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4/content | job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4
+11:14:40 INFO [Download response] job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | HTTP 200 | type=audio/wav bytes=705644 | elapsed=0.003 s
+11:14:40 INFO [Audio] 44100 Hz | channels=2 | duration=4.000 s
+11:14:40 INFO [Saved] /results/audio/result.wav | bytes=705644
+11:14:40 INFO [Download] GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4/content | job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4
+11:14:40 INFO [Download response] job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | HTTP 200 | type=audio/wav bytes=705644 | elapsed=0.002 s
+11:14:40 INFO [Passed] {"case": "submit_poll_download", "file": "/results/audio/result.wav", "bytes": 705644, "sha256": "e5bef6b4dcdb799641c9a6f7723ca5cc48910e645c9aaa8af5d9c4d9edcd2a81"}
+11:14:40 INFO [Delete] DELETE /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4
+11:14:40 INFO [Delete response] job_id=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 | HTTP 200
+11:14:40 INFO [Passed] {"case": "job_deletion"}
+11:14:40 INFO [Submit response] HTTP 200 | elapsed=0.004 s
+11:14:40 INFO [Job created] job_id=audio-d7bb8b6b9bad4781b771d69d5a930789 | status=queued | Submission connection closed
+11:14:40 INFO [Delete] DELETE /v1/audio/generate/jobs/audio-d7bb8b6b9bad4781b771d69d5a930789 | job_id=audio-d7bb8b6b9bad4781b771d69d5a930789
+11:14:40 INFO [Delete response] job_id=audio-d7bb8b6b9bad4781b771d69d5a930789 | HTTP 200
+11:14:40 INFO [Passed] {"case": "job_cancellation", "status_before_delete": "queued"}
+11:14:40 INFO [Synchronous generation] POST /v1/audio/generate
+11:14:40 INFO [Passed] {"case": "synchronous_audio", "sample_rate": 44100, "channels": 2}
+11:14:40 INFO [Submit response] HTTP 200 | elapsed=0.003 s
+11:14:40 INFO [Job created] job_id=audio-dc723e3840c34bbfbda106c18424b7ad | status=queued | Submission connection closed
+11:14:40 INFO [Poll] GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad | job_id=audio-dc723e3840c34bbfbda106c18424b7ad
+11:14:40 INFO [Job status] job_id=audio-dc723e3840c34bbfbda106c18424b7ad | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:14:40 INFO [Job status] job_id=audio-dc723e3840c34bbfbda106c18424b7ad | HTTP 200 | status=completed progress=100 | poll=2 elapsed=0.11 s
+11:14:40 INFO [Generation complete] job_id=audio-dc723e3840c34bbfbda106c18424b7ad | Ready to download
+11:14:40 INFO [Expiration] job_id=audio-dc723e3840c34bbfbda106c18424b7ad | Waiting for TTL cleanup
+11:14:52 INFO [Passed] {"case": "ttl_expiration"}
+11:14:52 INFO [Cleanup] Cleaning up 3 jobs from this run
+11:14:52 INFO [Report saved] /results/audio/report.json

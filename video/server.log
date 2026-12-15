@@ -1,273 +1,271 @@
 Starting Tiny Wan at http://127.0.0.1:18200 using /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/bin/python
-/workspace/work/vllm-omni/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+/results/src/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
 This typically happens in development mode before building.
 Using fallback version 'dev'.
   from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
-W1215 10:55:31.169000 22802 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
-objc[22802]: Class AVFFrameReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11d1e03e0) and /opt/homebrew/Cellar/ffmpeg/7.1.1_3/lib/libavdevice.61.3.100.dylib (0x126e78328). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-objc[22802]: Class AVFAudioReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11d1e0430) and /opt/homebrew/Cellar/ffmpeg/7.1.1_3/lib/libavdevice.61.3.100.dylib (0x126e78378). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-objc[22802]: Class AVFFrameReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11d1e03e0) and /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.63.1.102.dylib (0x142df8328). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-objc[22802]: Class AVFAudioReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11d1e0430) and /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.63.1.102.dylib (0x142df8378). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
-W1215 10:55:33.650000 22802 torch/_library/triton.py:54] Triton not available, find_triton_kernels = []
-(MainProcess pid=22802) INFO 12-15 10:55:37 [serve.py:387] Detected diffusion model: Erland/tiny-wan2.2-t2v-a14b-debug
-(MainProcess pid=22802) INFO 12-15 10:55:37 [logo.py:52]        █     █     █▄   ▄█       ▄▀▀▀▀▄ █▄   ▄█ █▄    █ ▀█▀ 
-(MainProcess pid=22802) INFO 12-15 10:55:37 [logo.py:52]  ▄▄ ▄█ █     █     █ ▀▄▀ █  ▄▄▄  █    █ █ ▀▄▀ █ █ ▀▄  █  █  
-(MainProcess pid=22802) INFO 12-15 10:55:37 [logo.py:52]   █▄█▀ █     █     █     █       █    █ █     █ █   ▀▄█  █  
-(MainProcess pid=22802) INFO 12-15 10:55:37 [logo.py:52]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀        ▀▀▀▀  ▀     ▀ ▀     ▀ ▀▀▀ 
-(MainProcess pid=22802) INFO 12-15 10:55:37 [logo.py:52] 
-(APIServer pid=22802) INFO 12-15 10:55:37 [startup.py:38] vLLM server version 0.35.0, serving model Erland/tiny-wan2.2-t2v-a14b-debug
-(APIServer pid=22802) INFO 12-15 10:55:37 [startup.py:96] non-default args: {'model_tag': 'Erland/tiny-wan2.2-t2v-a14b-debug', 'host': '127.0.0.1', 'port': 18200, 'model': 'Erland/tiny-wan2.2-t2v-a14b-debug', 'dtype': 'float32', 'revision': 'd861d7f3fdd82a0d453d04a7dfb4d35654fc508d'}
-(APIServer pid=22802) WARNING 12-15 10:55:37 [system_utils.py:289] Found ulimit of 2048 and failed to automatically increase with error current limit exceeds maximum limit. This can cause fd limit errors like `OSError: [Errno 24] Too many open files`. Consider increasing with ulimit -n
-(APIServer pid=22802) INFO 12-15 10:55:37 [config_factory.py:346] Detected pipeline 'wan2_2_ti2v' from model_index.json (_class_name='WanPipeline')
-(APIServer pid=22802) INFO 12-15 10:55:37 [weight_utils.py:58] Using model weights format ['*']
-(APIServer pid=22802) INFO 12-15 10:55:37 [omni_base.py:221] [AsyncOmni] Initializing with model Erland/tiny-wan2.2-t2v-a14b-debug
-(APIServer pid=22802) INFO 12-15 10:55:37 [omni_engine_base.py:207] [OmniEngine] Initializing with model Erland/tiny-wan2.2-t2v-a14b-debug
-/workspace/work/vllm-omni/vllm_omni/config/omni_config.py:1792: FutureWarning: Diffusion config field 'diffusion_attention_backend' is deprecated; use 'diffusion_attention_config'.
+W1215 11:11:50.547000 40009 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+objc[40009]: Class AVFFrameReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11b8343e0) and /opt/homebrew/Cellar/ffmpeg/7.1.1_3/lib/libavdevice.61.3.100.dylib (0x13a9b4328). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[40009]: Class AVFAudioReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11b834430) and /opt/homebrew/Cellar/ffmpeg/7.1.1_3/lib/libavdevice.61.3.100.dylib (0x13a9b4378). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[40009]: Class AVFFrameReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11b8343e0) and /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.63.1.102.dylib (0x13ef18328). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[40009]: Class AVFAudioReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11b834430) and /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.63.1.102.dylib (0x13ef18378). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+W1215 11:11:54.310000 40009 torch/_library/triton.py:54] Triton not available, find_triton_kernels = []
+(MainProcess pid=40009) INFO 12-15 11:11:59 [serve.py:387] Detected diffusion model: Erland/tiny-wan2.2-t2v-a14b-debug
+(MainProcess pid=40009) INFO 12-15 11:11:59 [logo.py:52]        █     █     █▄   ▄█       ▄▀▀▀▀▄ █▄   ▄█ █▄    █ ▀█▀ 
+(MainProcess pid=40009) INFO 12-15 11:11:59 [logo.py:52]  ▄▄ ▄█ █     █     █ ▀▄▀ █  ▄▄▄  █    █ █ ▀▄▀ █ █ ▀▄  █  █  
+(MainProcess pid=40009) INFO 12-15 11:11:59 [logo.py:52]   █▄█▀ █     █     █     █       █    █ █     █ █   ▀▄█  █  
+(MainProcess pid=40009) INFO 12-15 11:11:59 [logo.py:52]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀        ▀▀▀▀  ▀     ▀ ▀     ▀ ▀▀▀ 
+(MainProcess pid=40009) INFO 12-15 11:11:59 [logo.py:52] 
+(APIServer pid=40009) INFO 12-15 11:11:59 [startup.py:38] vLLM server version 0.35.0, serving model Erland/tiny-wan2.2-t2v-a14b-debug
+(APIServer pid=40009) INFO 12-15 11:11:59 [startup.py:96] non-default args: {'model_tag': 'Erland/tiny-wan2.2-t2v-a14b-debug', 'host': '127.0.0.1', 'port': 18200, 'model': 'Erland/tiny-wan2.2-t2v-a14b-debug', 'dtype': 'float32', 'revision': 'd861d7f3fdd82a0d453d04a7dfb4d35654fc508d'}
+(APIServer pid=40009) WARNING 12-15 11:11:59 [system_utils.py:289] Found ulimit of 2048 and failed to automatically increase with error current limit exceeds maximum limit. This can cause fd limit errors like `OSError: [Errno 24] Too many open files`. Consider increasing with ulimit -n
+(APIServer pid=40009) INFO 12-15 11:11:59 [config_factory.py:346] Detected pipeline 'wan2_2_ti2v' from model_index.json (_class_name='WanPipeline')
+(APIServer pid=40009) INFO 12-15 11:11:59 [weight_utils.py:58] Using model weights format ['*']
+(APIServer pid=40009) INFO 12-15 11:11:59 [omni_base.py:221] [AsyncOmni] Initializing with model Erland/tiny-wan2.2-t2v-a14b-debug
+(APIServer pid=40009) INFO 12-15 11:11:59 [omni_engine_base.py:207] [OmniEngine] Initializing with model Erland/tiny-wan2.2-t2v-a14b-debug
+/results/src/vllm_omni/config/omni_config.py:1792: FutureWarning: Diffusion config field 'diffusion_attention_backend' is deprecated; use 'diffusion_attention_config'.
   normalized = normalize_omni_diffusion_kwargs(mixed_kwargs, apply_defaults=False)
-(APIServer pid=22802) INFO 12-15 10:55:37 [omni_engine_base.py:388] [OmniEngine] Launching Orchestrator thread with 1 stages
-(APIServer pid=22802) INFO 12-15 10:55:37 [data.py:1790] HF_HUB_OFFLINE is True, replace model_id [Erland/tiny-wan2.2-t2v-a14b-debug] to model_path [/home/user/.cache/huggingface/hub/models--Erland--tiny-wan2.2-t2v-a14b-debug/snapshots/d861d7f3fdd82a0d453d04a7dfb4d35654fc508d]
-(APIServer pid=22802) WARNING 12-15 10:55:37 [ring_globals.py:92] FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
-(APIServer pid=22802) INFO 12-15 10:55:37 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['torch_mps', 'native'], fused_add_rms_norm=['torch_mps', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
-(APIServer pid=22802) INFO 12-15 10:55:37 [platform.py:1037] Metal: chunked prefill enabled (paged attention), max_num_batched_tokens=2048
-(APIServer pid=22802) INFO 12-15 10:55:37 [platform.py:1183] Metal memory: 51.5GB total, 13.6GB available
-(APIServer pid=22802) INFO 12-15 10:55:37 [compilation.py:446] Enabled custom fusions: norm_quant
-(APIServer pid=22802) INFO 12-15 10:55:37 [diffusion_worker.py:584] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['torch_mps', 'native'], fused_add_rms_norm=['torch_mps', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
-[W1215 10:55:37.594725000 ProcessGroupGloo.cpp:612] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
-(APIServer pid=22802) INFO 12-15 10:55:37 [diffusion_worker.py:601] Worker 0: Initialized device and distributed environment.
-(APIServer pid=22802) INFO 12-15 10:55:37 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
-(APIServer pid=22802) INFO 12-15 10:55:37 [parallel_state.py:831] SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
-(DiffusionWorker pid=22802) INFO 12-15 10:55:37 [pipeline_diffusers_adapter.py:204] Loading Diffusers pipeline class DiffusionPipeline
+(APIServer pid=40009) INFO 12-15 11:11:59 [omni_engine_base.py:388] [OmniEngine] Launching Orchestrator thread with 1 stages
+(APIServer pid=40009) INFO 12-15 11:11:59 [data.py:1790] HF_HUB_OFFLINE is True, replace model_id [Erland/tiny-wan2.2-t2v-a14b-debug] to model_path [/home/user/.cache/huggingface/hub/models--Erland--tiny-wan2.2-t2v-a14b-debug/snapshots/d861d7f3fdd82a0d453d04a7dfb4d35654fc508d]
+(APIServer pid=40009) WARNING 12-15 11:11:59 [ring_globals.py:92] FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+(APIServer pid=40009) INFO 12-15 11:11:59 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['torch_mps', 'native'], fused_add_rms_norm=['torch_mps', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=40009) INFO 12-15 11:11:59 [platform.py:1037] Metal: chunked prefill enabled (paged attention), max_num_batched_tokens=2048
+(APIServer pid=40009) INFO 12-15 11:11:59 [platform.py:1183] Metal memory: 51.5GB total, 14.0GB available
+(APIServer pid=40009) INFO 12-15 11:11:59 [compilation.py:446] Enabled custom fusions: norm_quant
+(APIServer pid=40009) INFO 12-15 11:11:59 [diffusion_worker.py:584] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['torch_mps', 'native'], fused_add_rms_norm=['torch_mps', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+[W1215 11:11:59.311425000 ProcessGroupGloo.cpp:612] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(APIServer pid=40009) INFO 12-15 11:11:59 [diffusion_worker.py:601] Worker 0: Initialized device and distributed environment.
+(APIServer pid=40009) INFO 12-15 11:11:59 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+(APIServer pid=40009) INFO 12-15 11:11:59 [parallel_state.py:831] SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+(DiffusionWorker pid=40009) INFO 12-15 11:11:59 [pipeline_diffusers_adapter.py:204] Loading Diffusers pipeline class DiffusionPipeline
 /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
   deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
 
 Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
-Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 18.53it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:01<00:02,  1.94it/s]
 
 Loading weights:   0%|          | 0/12 [00:00<?, ?it/s][A
-Loading weights: 100%|██████████| 12/12 [00:00<00:00, 13290.64it/s]
+Loading weights: 100%|██████████| 12/12 [00:00<00:00, 20875.84it/s]
 
-Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  4.74it/s]
-Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  5.12it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  5.46it/s]
 Attention backends are an experimental feature and the API may be subject to change.
-(DiffusionWorker pid=22802) INFO 12-15 10:55:39 [pipeline_diffusers_adapter.py:447] Set diffusers attention backend to 'native', adapted from user config value 'TORCH_SDPA'.
-(DiffusionWorker pid=22802) INFO 12-15 10:55:39 [diffusion_model_runner.py:498] Model loading took 0.0313 GiB and 2.035383 seconds
-(DiffusionWorker pid=22802) INFO 12-15 10:55:39 [diffusion_model_runner.py:504] Model runner: Model loaded successfully.
-(DiffusionWorker pid=22802) WARNING 12-15 10:55:39 [diffusion_model_runner.py:562] Model runner: Platform mps:0 does not support torch inductor, skipping torch.compile.
-(DiffusionWorker pid=22802) INFO 12-15 10:55:39 [diffusion_model_runner.py:615] Model runner: Initialization complete.
-(DiffusionWorker pid=22802) WARNING 12-15 10:55:40 [gpu_memory_utils.py:97] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [manager.py:233] Initializing LoRAManager: device=mps:0, dtype=torch.float32, max_cached_adapters=1, static_lora_path=None
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [diffusion_worker.py:525] Worker 0: Initialization complete.
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [uniproc_executor.py:76] Diffusion worker initialized in-process (uniproc executor)
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [diffusion_engine.py:536] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [_resolve.py:69] Using hardware agnostic layer layernorm.RMSNorm
-(DiffusionWorker pid=22802) WARNING 12-15 10:55:40 [_resolve.py:71] hw-agnostic layer layernorm.GemmaRMSNorm is not available; using the in-tree layer
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [diffusion_engine.py:2149] dummy run to warm up the model
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'dummy run', 'generator': 'Generator with seed 464351864 on device mps:0', 'num_frames': 1, 'height': 512, 'width': 512, 'num_inference_steps': 2, 'guidance_scale': 0.0, 'guidance_scale_2': 0.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [pipeline_diffusers_adapter.py:447] Set diffusers attention backend to 'native', adapted from user config value 'TORCH_SDPA'.
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [diffusion_model_runner.py:498] Model loading took 0.0313 GiB and 1.968397 seconds
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [diffusion_model_runner.py:504] Model runner: Model loaded successfully.
+(DiffusionWorker pid=40009) WARNING 12-15 11:12:01 [diffusion_model_runner.py:562] Model runner: Platform mps:0 does not support torch inductor, skipping torch.compile.
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [diffusion_model_runner.py:615] Model runner: Initialization complete.
+(DiffusionWorker pid=40009) WARNING 12-15 11:12:01 [gpu_memory_utils.py:97] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [manager.py:233] Initializing LoRAManager: device=mps:0, dtype=torch.float32, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [diffusion_worker.py:525] Worker 0: Initialization complete.
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [uniproc_executor.py:76] Diffusion worker initialized in-process (uniproc executor)
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [diffusion_engine.py:536] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [_resolve.py:69] Using hardware agnostic layer layernorm.RMSNorm
+(DiffusionWorker pid=40009) WARNING 12-15 11:12:01 [_resolve.py:71] hw-agnostic layer layernorm.GemmaRMSNorm is not available; using the in-tree layer
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [diffusion_engine.py:2149] dummy run to warm up the model
+(DiffusionWorker pid=40009) INFO 12-15 11:12:01 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'dummy run', 'generator': 'Generator with seed 312612108 on device mps:0', 'num_frames': 1, 'height': 512, 'width': 512, 'num_inference_steps': 2, 'guidance_scale': 0.0, 'guidance_scale_2': 0.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
 
   0%|          | 0/2 [00:00<?, ?it/s]
-100%|██████████| 2/2 [00:00<00:00, 159.57it/s]
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [inline_stage_diffusion_client.py:83] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [stage_runtime.py:1510] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [orchestrator.py:664] [Orchestrator] Starting event loop
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [orchestrator.py:1833] [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [omni_engine_base.py:421] [OmniEngine] Orchestrator ready with 1 stages
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [omni_base.py:242] [AsyncOmni] AsyncOmniEngine initialized in 3.27 seconds
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [omni_base.py:269] [AsyncOmni] Initialized with 1 stages for model Erland/tiny-wan2.2-t2v-a14b-debug
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [api_server.py:1135] Detected diffusion mode (1 diffusion stage(s))
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [api_server.py:1141] Supported tasks: {'x2v'}
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [serving_video.py:208] Video response frame conversion pool configured: workers=8
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [serving.py:114] Robot OpenPI serving disabled for model Erland/tiny-wan2.2-t2v-a14b-debug
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [api_server.py:1262] Pure diffusion API server initialized for model: Erland/tiny-wan2.2-t2v-a14b-debug
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [api_server.py:605] Starting vLLM API server without a frontend LLM configuration on http://127.0.0.1:18200
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:189] Available routes are:
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /openapi.json, Methods: HEAD, GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /docs, Methods: HEAD, GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: HEAD, GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /redoc, Methods: HEAD, GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /load, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /version, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /kv_event_sources, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /health_generate, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /metrics, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/systemone, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/decisions, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /ping, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /ping, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /invocations, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/speech, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/speech/batch, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/generate, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/voices, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/voices, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/voices/{name}, Methods: DELETE
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/realtime/sessions, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /health, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/models, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/generations, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/jobs, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/speech/jobs, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/generate/jobs, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/speech/jobs, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/jobs, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/generate/jobs, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/jobs/{job_id}, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}/content, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/jobs/{job_id}/content, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}/content, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}, Methods: DELETE
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/jobs/{job_id}, Methods: DELETE
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}, Methods: DELETE
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/edits, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/images/segmentations, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/segmentations, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/depth, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/bodies, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/jobs, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/sync, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/jobs, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/jobs/{job_id}, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/jobs/{job_id}, Methods: DELETE
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/jobs/{job_id}/content, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/{video_id}, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/{video_id}, Methods: DELETE
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/videos/{video_id}/content, Methods: GET
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/omni/sleep, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/omni/wakeup, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:199] Route: /v1/run, Methods: POST
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:215] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:215] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:215] Route: /v1/realtime/video, Endpoint: streaming_video_output
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:215] Route: /v1/realtime, Endpoint: realtime_websocket
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:215] Route: /v1/live/sessions, Endpoint: live_sessions_websocket
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:215] Route: /v1/duplex, Endpoint: duplex_websocket
-(DiffusionWorker pid=22802) INFO 12-15 10:55:40 [launcher.py:215] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
-INFO:     Started server process [22802]
+100%|██████████| 2/2 [00:00<00:00, 149.86it/s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [inline_stage_diffusion_client.py:83] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [stage_runtime.py:1510] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [orchestrator.py:664] [Orchestrator] Starting event loop
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [orchestrator.py:1833] [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [omni_engine_base.py:421] [OmniEngine] Orchestrator ready with 1 stages
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [omni_base.py:242] [AsyncOmni] AsyncOmniEngine initialized in 3.36 seconds
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [omni_base.py:269] [AsyncOmni] Initialized with 1 stages for model Erland/tiny-wan2.2-t2v-a14b-debug
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [api_server.py:1135] Detected diffusion mode (1 diffusion stage(s))
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [api_server.py:1141] Supported tasks: {'x2v'}
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [serving_video.py:208] Video response frame conversion pool configured: workers=8
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [serving.py:114] Robot OpenPI serving disabled for model Erland/tiny-wan2.2-t2v-a14b-debug
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [api_server.py:1262] Pure diffusion API server initialized for model: Erland/tiny-wan2.2-t2v-a14b-debug
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [api_server.py:605] Starting vLLM API server without a frontend LLM configuration on http://127.0.0.1:18200
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:189] Available routes are:
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /openapi.json, Methods: GET, HEAD
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /docs, Methods: GET, HEAD
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /redoc, Methods: GET, HEAD
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /load, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /version, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /health_generate, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /metrics, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /ping, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /ping, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /invocations, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/speech, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/speech/batch, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/generate, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/voices, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/voices, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/voices/{name}, Methods: DELETE
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/realtime/sessions, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /health, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/models, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/generations, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/jobs, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/speech/jobs, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/generate/jobs, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/speech/jobs, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/jobs, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/generate/jobs, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/edits, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/images/segmentations, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/segmentations, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/depth, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/bodies, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/jobs, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/sync, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/jobs, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/{video_id}, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/{video_id}, Methods: DELETE
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/videos/{video_id}/content, Methods: GET
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/omni/sleep, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/omni/wakeup, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:199] Route: /v1/run, Methods: POST
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:215] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:215] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:215] Route: /v1/realtime/video, Endpoint: streaming_video_output
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:215] Route: /v1/realtime, Endpoint: realtime_websocket
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:215] Route: /v1/live/sessions, Endpoint: live_sessions_websocket
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:215] Route: /v1/duplex, Endpoint: duplex_websocket
+(DiffusionWorker pid=40009) INFO 12-15 11:12:02 [launcher.py:215] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [40009]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-INFO:     127.0.0.1:58895 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/models HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:18 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
-INFO:     127.0.0.1:59154 - "POST /v1/videos/jobs HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:18 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
-(DiffusionWorker pid=22802) INFO 12-15 10:56:18 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:18 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65503 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/models HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
+INFO:     127.0.0.1:49433 - "POST /v1/videos/jobs HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 200 OK
 
   0%|          | 0/1 [00:00<?, ?it/s]
-100%|██████████| 1/1 [00:00<00:00, 262.78it/s]
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [stats.py:1084] [OmniTiming] req=video_gen_ee2987beacb64bb59f95c2901179d192-9b91ee02 total=0.28s engine=0.28s stages=[0:0.28s]
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=5 frame_shape=(64, 64, 3) dtype=uint8 fps=8.0 audio_present=False effective_audio_sample_rate=None effective_frame_conversion_workers=5
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:862] Video response encoding (MP4 bytes): 19.28 ms
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192/content HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192/content HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs?limit=0 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/images/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "GET /v1/videos/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/video_gen_ee2987beacb64bb59f95c2901179d192/content HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "DELETE /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192/content HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "GET /v1/videos/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 404 Not Found
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
-INFO:     127.0.0.1:59155 - "POST /v1/videos/jobs HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_62b5efd3c67446f89e06ed286fb4902a HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [orchestrator.py:954] [Orchestrator] Aborted request(s) ['video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2']
-(DiffusionWorker pid=22802) WARNING 12-15 10:56:19 [orchestrator.py:1979] [Orchestrator] Dropping output for unknown req video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2 at stage-0 (known reqs: [])
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [orchestrator.py:954] [Orchestrator] Aborted request(s) ['video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2']
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [async_omni.py:593] [AsyncOmni] Request video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2 aborted.
-INFO:     127.0.0.1:59149 - "DELETE /v1/videos/jobs/video_gen_62b5efd3c67446f89e06ed286fb4902a HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_62b5efd3c67446f89e06ed286fb4902a HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_62b5efd3c67446f89e06ed286fb4902a/content HTTP/1.1" 404 Not Found
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
+100%|██████████| 1/1 [00:00<00:00, 245.58it/s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [stats.py:1084] [OmniTiming] req=video_gen_8ee533c0324b4191a0639aad069f3ade-902733c9 total=0.17s engine=0.17s stages=[0:0.17s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=5 frame_shape=(64, 64, 3) dtype=uint8 fps=8.0 audio_present=False effective_audio_sample_rate=None effective_frame_conversion_workers=5
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:862] Video response encoding (MP4 bytes): 18.54 ms
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade/content HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade/content HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs?limit=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/images/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "GET /v1/videos/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/video_gen_8ee533c0324b4191a0639aad069f3ade/content HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "DELETE /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade/content HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "GET /v1/videos/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 404 Not Found
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
+INFO:     127.0.0.1:49440 - "POST /v1/videos/jobs HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_5161c152147e493fb87b9c588df074fd HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [orchestrator.py:954] [Orchestrator] Aborted request(s) ['video_gen_5161c152147e493fb87b9c588df074fd-bace352f']
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) video_gen_5161c152147e493fb87b9c588df074fd-bace352f
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [orchestrator.py:954] [Orchestrator] Aborted request(s) ['video_gen_5161c152147e493fb87b9c588df074fd-bace352f']
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) video_gen_5161c152147e493fb87b9c588df074fd-bace352f
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [async_omni.py:593] [AsyncOmni] Request video_gen_5161c152147e493fb87b9c588df074fd-bace352f aborted.
+INFO:     127.0.0.1:49432 - "DELETE /v1/videos/jobs/video_gen_5161c152147e493fb87b9c588df074fd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_5161c152147e493fb87b9c588df074fd HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_5161c152147e493fb87b9c588df074fd/content HTTP/1.1" 404 Not Found
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
 
   0%|          | 0/1 [00:00<?, ?it/s]
-100%|██████████| 1/1 [00:00<00:00, 613.11it/s]
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [inline_stage_diffusion_client.py:182] request_id: video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2 aborted: Request video_gen_62b5efd3c67446f89e06ed286fb4902a-b9e974a2 aborted.
+100%|██████████| 1/1 [00:00<00:00, 513.88it/s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [inline_stage_diffusion_client.py:182] request_id: video_gen_5161c152147e493fb87b9c588df074fd-bace352f aborted: Request video_gen_5161c152147e493fb87b9c588df074fd-bace352f aborted.
 
   0%|          | 0/1 [00:00<?, ?it/s]
-100%|██████████| 1/1 [00:00<00:00, 777.59it/s]
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [stats.py:1084] [OmniTiming] req=video_sync-b1abd781f5d48b33-9b1bf589 total=0.05s engine=0.05s stages=[0:0.02s]
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=5 frame_shape=(64, 64, 3) dtype=uint8 fps=8.0 audio_present=False effective_audio_sample_rate=None effective_frame_conversion_workers=5
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:862] Video response encoding (MP4 bytes): 2.78 ms
-INFO:     127.0.0.1:59149 - "POST /v1/videos/sync HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
-INFO:     127.0.0.1:59156 - "POST /v1/videos/jobs HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
+100%|██████████| 1/1 [00:00<00:00, 806.44it/s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [stats.py:1084] [OmniTiming] req=video_sync-ac380f8be33f5b5b-ac57a909 total=0.05s engine=0.05s stages=[0:0.02s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=5 frame_shape=(64, 64, 3) dtype=uint8 fps=8.0 audio_present=False effective_audio_sample_rate=None effective_frame_conversion_workers=5
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:862] Video response encoding (MP4 bytes): 2.36 ms
+INFO:     127.0.0.1:49432 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [helpers.py:1181] Video generation handler: OmniOpenAIServingVideo
+INFO:     127.0.0.1:49441 - "POST /v1/videos/jobs HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:689] Video sampling params: steps=1 guidance=1.0 guidance_2=None seed=42
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [pipeline_diffusers_adapter.py:519] Calling diffusers pipeline with kwargs: {'max_sequence_length': 8, 'prompt': 'A small bo... calm lake', 'generator': 'Generator with seed 42 on device mps:0', 'num_frames': 5, 'height': 64, 'width': 64, 'num_inference_steps': 1, 'guidance_scale': 1.0, 'guidance_scale_2': 1.0, 'output_type': 'pil', 'num_videos_per_prompt': 1}
 
   0%|          | 0/1 [00:00<?, ?it/s]
-100%|██████████| 1/1 [00:00<00:00, 708.26it/s]
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [stats.py:1084] [OmniTiming] req=video_gen_73bb0f0c11c54ff0bb122608e53102c3-84c70014 total=0.01s engine=0.01s stages=[0:0.01s]
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=5 frame_shape=(64, 64, 3) dtype=uint8 fps=8.0 audio_present=False effective_audio_sample_rate=None effective_frame_conversion_workers=5
-(DiffusionWorker pid=22802) INFO 12-15 10:56:19 [serving_video.py:862] Video response encoding (MP4 bytes): 2.20 ms
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "GET /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3/content HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "GET /v1/videos/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "DELETE /v1/videos/jobs/video_gen_ee2987beacb64bb59f95c2901179d192 HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "DELETE /v1/videos/jobs/video_gen_62b5efd3c67446f89e06ed286fb4902a HTTP/1.1" 404 Not Found
-INFO:     127.0.0.1:59149 - "DELETE /v1/videos/jobs/video_gen_73bb0f0c11c54ff0bb122608e53102c3 HTTP/1.1" 404 Not Found
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [launcher.py:263] [shutdown] API server: shutdown triggered
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0.0s
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [omni_base.py:811] [AsyncOmni] Shutting down
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [omni_engine_base.py:1010] [OmniEngine] Shutting down Orchestrator
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [orchestrator.py:861] [Orchestrator] Received shutdown signal
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [orchestrator.py:4325] [Orchestrator] Shutting down all 1 client(s)
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [stage_pool.py:2449] [StagePool] Stage 0 replica 0 shut down
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [launcher.py:285] [shutdown] API server: engine client stopped
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server
+100%|██████████| 1/1 [00:00<00:00, 805.20it/s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [stats.py:1084] [OmniTiming] req=video_gen_edbc8fd832374c59a9b578f0f4eceea5-9dc9873a total=0.01s engine=0.01s stages=[0:0.01s]
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=5 frame_shape=(64, 64, 3) dtype=uint8 fps=8.0 audio_present=False effective_audio_sample_rate=None effective_frame_conversion_workers=5
+(DiffusionWorker pid=40009) INFO 12-15 11:12:40 [serving_video.py:862] Video response encoding (MP4 bytes): 2.08 ms
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "GET /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5/content HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "GET /v1/videos/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "DELETE /v1/videos/jobs/video_gen_8ee533c0324b4191a0639aad069f3ade HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "DELETE /v1/videos/jobs/video_gen_5161c152147e493fb87b9c588df074fd HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49432 - "DELETE /v1/videos/jobs/video_gen_edbc8fd832374c59a9b578f0f4eceea5 HTTP/1.1" 404 Not Found
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [launcher.py:263] [shutdown] API server: shutdown triggered
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0.0s
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [omni_base.py:811] [AsyncOmni] Shutting down
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [omni_engine_base.py:1010] [OmniEngine] Shutting down Orchestrator
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [orchestrator.py:861] [Orchestrator] Received shutdown signal
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [orchestrator.py:4325] [Orchestrator] Shutting down all 1 client(s)
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [stage_pool.py:2449] [StagePool] Stage 0 replica 0 shut down
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [launcher.py:285] [shutdown] API server: engine client stopped
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server
 INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
-(DiffusionWorker pid=22802) INFO 12-15 10:56:31 [omni_base.py:811] [AsyncOmni] Shutting down
+(DiffusionWorker pid=40009) INFO 12-15 11:12:53 [omni_base.py:811] [AsyncOmni] Shutting down

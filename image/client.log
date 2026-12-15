@@ -1,113 +1,113 @@
-10:55:46 INFO [Health check] GET http://127.0.0.1:18196/health
-10:55:46 INFO [Passed] {"case": "server_ready", "model": "/workspace/outputs/omni-async-media/models/tiny-sd"}
-10:55:46 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=4 response_format=file
-10:55:46 INFO [Submit response] HTTP 200 | elapsed=0.003 s
-10:55:46 INFO [Job created] job_id=image-1ada3bceb8d64d43b2299776f18515ed | status=queued | Submission connection closed
-10:55:46 INFO [Poll] GET /v1/images/jobs/image-1ada3bceb8d64d43b2299776f18515ed | job_id=image-1ada3bceb8d64d43b2299776f18515ed
-10:55:46 INFO [Job status] job_id=image-1ada3bceb8d64d43b2299776f18515ed | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
-10:55:46 INFO [Job status] job_id=image-1ada3bceb8d64d43b2299776f18515ed | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
-10:55:47 INFO [Job status] job_id=image-1ada3bceb8d64d43b2299776f18515ed | HTTP 200 | status=completed progress=100 | poll=6 elapsed=0.52 s
-10:55:47 INFO [Generation complete] job_id=image-1ada3bceb8d64d43b2299776f18515ed | Ready to download
-10:55:47 INFO [Download] GET /v1/images/jobs/image-1ada3bceb8d64d43b2299776f18515ed/content | job_id=image-1ada3bceb8d64d43b2299776f18515ed
-10:55:47 INFO [Download response] job_id=image-1ada3bceb8d64d43b2299776f18515ed | HTTP 200 | type=image/png bytes=196947 | elapsed=0.003 s
-10:55:47 INFO [Saved] job_id=image-1ada3bceb8d64d43b2299776f18515ed | /results/image/single.png
-10:55:47 INFO [Download] GET /v1/images/jobs/image-1ada3bceb8d64d43b2299776f18515ed/content | job_id=image-1ada3bceb8d64d43b2299776f18515ed
-10:55:47 INFO [Download response] job_id=image-1ada3bceb8d64d43b2299776f18515ed | HTTP 200 | type=image/png bytes=196947 | elapsed=0.002 s
-10:55:47 INFO [Passed] {"case": "single_image_and_closed_submit_connection", "size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}
-10:55:47 INFO [Delete] DELETE /v1/images/jobs/image-1ada3bceb8d64d43b2299776f18515ed | job_id=image-1ada3bceb8d64d43b2299776f18515ed
-10:55:47 INFO [Delete response] job_id=image-1ada3bceb8d64d43b2299776f18515ed | HTTP 200
-10:55:47 INFO [Passed] {"case": "completed_job_deletion"}
-10:55:47 INFO [Submit] POST /v1/images/jobs | size=256x256 n=2 steps=2 response_format=file
-10:55:47 INFO [Submit response] HTTP 200 | elapsed=0.004 s
-10:55:47 INFO [Job created] job_id=image-b4b661a0a83a46608a6598f695bd2545 | status=queued | Submission connection closed
-10:55:47 INFO [Poll] GET /v1/images/jobs/image-b4b661a0a83a46608a6598f695bd2545 | job_id=image-b4b661a0a83a46608a6598f695bd2545
-10:55:47 INFO [Job status] job_id=image-b4b661a0a83a46608a6598f695bd2545 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
-10:55:47 INFO [Job status] job_id=image-b4b661a0a83a46608a6598f695bd2545 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.10 s
-10:55:47 INFO [Job status] job_id=image-b4b661a0a83a46608a6598f695bd2545 | HTTP 200 | status=completed progress=100 | poll=5 elapsed=0.42 s
-10:55:47 INFO [Generation complete] job_id=image-b4b661a0a83a46608a6598f695bd2545 | Ready to download
-10:55:47 INFO [Download] GET /v1/images/jobs/image-b4b661a0a83a46608a6598f695bd2545/content | job_id=image-b4b661a0a83a46608a6598f695bd2545
-10:55:47 INFO [Download response] job_id=image-b4b661a0a83a46608a6598f695bd2545 | HTTP 200 | type=application/zip bytes=334115 | elapsed=0.002 s
-10:55:47 INFO [Saved] job_id=image-b4b661a0a83a46608a6598f695bd2545 | /results/image/multiple.zip
-10:55:47 INFO [Passed] {"case": "multiple_image_zip", "images": [{"size": [256, 256], "format": "PNG", "sha256": "fde8ce4d0eb72bd839380d7a196ea7d758c880da40497ad5a2bfdb1e8ce5a080"}, {"size": [256, 256], "format": "PNG", "sha256": "0672ffcc0f5b99f92b7336b01e78e8667061286a10aa515a8607c1c770ce3566"}]}
-10:55:47 INFO [Delete] DELETE /v1/images/jobs/image-b4b661a0a83a46608a6598f695bd2545 | job_id=image-b4b661a0a83a46608a6598f695bd2545
-10:55:47 INFO [Delete response] job_id=image-b4b661a0a83a46608a6598f695bd2545 | HTTP 200
-10:55:47 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=4 response_format=omitted
-10:55:47 INFO [Submit response] HTTP 200 | elapsed=0.005 s
-10:55:47 INFO [Job created] job_id=image-f07005b09a384093a099a503ca6534a2 | status=queued | Submission connection closed
-10:55:47 INFO [Poll] GET /v1/images/jobs/image-f07005b09a384093a099a503ca6534a2 | job_id=image-f07005b09a384093a099a503ca6534a2
-10:55:47 INFO [Job status] job_id=image-f07005b09a384093a099a503ca6534a2 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
-10:55:47 INFO [Job status] job_id=image-f07005b09a384093a099a503ca6534a2 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.10 s
-10:55:47 INFO [Job status] job_id=image-f07005b09a384093a099a503ca6534a2 | HTTP 200 | status=completed progress=100 | poll=4 elapsed=0.31 s
-10:55:47 INFO [Generation complete] job_id=image-f07005b09a384093a099a503ca6534a2 | Ready to download
-10:55:47 INFO [Download] GET /v1/images/jobs/image-f07005b09a384093a099a503ca6534a2/content | job_id=image-f07005b09a384093a099a503ca6534a2
-10:55:47 INFO [Download response] job_id=image-f07005b09a384093a099a503ca6534a2 | HTTP 200 | type=application/json bytes=262869 | elapsed=0.002 s
-10:55:47 INFO [Decoded] job_id=image-f07005b09a384093a099a503ca6534a2 | 1 PNG image(s) from data[].b64_json
-10:55:47 INFO [Delete] DELETE /v1/images/jobs/image-f07005b09a384093a099a503ca6534a2 | job_id=image-f07005b09a384093a099a503ca6534a2
-10:55:47 INFO [Delete response] job_id=image-f07005b09a384093a099a503ca6534a2 | HTTP 200
-10:55:47 INFO [Passed] {"case": "b64_json_default_n1", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}]}
-10:55:47 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=4 response_format=b64_json
-10:55:47 INFO [Submit response] HTTP 200 | elapsed=0.005 s
-10:55:47 INFO [Job created] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | status=queued | Submission connection closed
-10:55:47 INFO [Poll] GET /v1/images/jobs/image-1ba7814f8aa247d18f72e22f0581eae0 | job_id=image-1ba7814f8aa247d18f72e22f0581eae0
-10:55:47 INFO [Job status] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
-10:55:48 INFO [Job status] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
-10:55:48 INFO [Job status] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | HTTP 200 | status=completed progress=100 | poll=4 elapsed=0.32 s
-10:55:48 INFO [Generation complete] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | Ready to download
-10:55:48 INFO [Download] GET /v1/images/jobs/image-1ba7814f8aa247d18f72e22f0581eae0/content | job_id=image-1ba7814f8aa247d18f72e22f0581eae0
-10:55:48 INFO [Download response] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | HTTP 200 | type=application/json bytes=262869 | elapsed=0.003 s
-10:55:48 INFO [Decoded] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | 1 PNG image(s) from data[].b64_json
-10:55:48 INFO [Delete] DELETE /v1/images/jobs/image-1ba7814f8aa247d18f72e22f0581eae0 | job_id=image-1ba7814f8aa247d18f72e22f0581eae0
-10:55:48 INFO [Delete response] job_id=image-1ba7814f8aa247d18f72e22f0581eae0 | HTTP 200
-10:55:48 INFO [Passed] {"case": "b64_json_explicit_n1", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}]}
-10:55:48 INFO [Submit] POST /v1/images/jobs | size=256x256 n=2 steps=4 response_format=omitted
-10:55:48 INFO [Submit response] HTTP 200 | elapsed=0.005 s
-10:55:48 INFO [Job created] job_id=image-f0841244d6d744f091846e6f645c1d2a | status=queued | Submission connection closed
-10:55:48 INFO [Poll] GET /v1/images/jobs/image-f0841244d6d744f091846e6f645c1d2a | job_id=image-f0841244d6d744f091846e6f645c1d2a
-10:55:48 INFO [Job status] job_id=image-f0841244d6d744f091846e6f645c1d2a | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
-10:55:48 INFO [Job status] job_id=image-f0841244d6d744f091846e6f645c1d2a | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
-10:55:48 INFO [Job status] job_id=image-f0841244d6d744f091846e6f645c1d2a | HTTP 200 | status=completed progress=100 | poll=6 elapsed=0.52 s
-10:55:48 INFO [Generation complete] job_id=image-f0841244d6d744f091846e6f645c1d2a | Ready to download
-10:55:48 INFO [Download] GET /v1/images/jobs/image-f0841244d6d744f091846e6f645c1d2a/content | job_id=image-f0841244d6d744f091846e6f645c1d2a
-10:55:48 INFO [Download response] job_id=image-f0841244d6d744f091846e6f645c1d2a | HTTP 200 | type=application/json bytes=525515 | elapsed=0.002 s
-10:55:48 INFO [Decoded] job_id=image-f0841244d6d744f091846e6f645c1d2a | 2 PNG image(s) from data[].b64_json
-10:55:48 INFO [Delete] DELETE /v1/images/jobs/image-f0841244d6d744f091846e6f645c1d2a | job_id=image-f0841244d6d744f091846e6f645c1d2a
-10:55:48 INFO [Delete response] job_id=image-f0841244d6d744f091846e6f645c1d2a | HTTP 200
-10:55:48 INFO [Passed] {"case": "b64_json_default_n2", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}, {"size": [256, 256], "format": "PNG", "sha256": "bae08d843b788af033f68b68f195b88012a857ae40a22ffc9f800b88a84bb05c"}]}
-10:55:48 INFO [Submit] POST /v1/images/jobs | size=256x256 n=2 steps=4 response_format=b64_json
-10:55:48 INFO [Submit response] HTTP 200 | elapsed=0.003 s
-10:55:48 INFO [Job created] job_id=image-176f27690a0d4936927289179c319f06 | status=queued | Submission connection closed
-10:55:48 INFO [Poll] GET /v1/images/jobs/image-176f27690a0d4936927289179c319f06 | job_id=image-176f27690a0d4936927289179c319f06
-10:55:48 INFO [Job status] job_id=image-176f27690a0d4936927289179c319f06 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
-10:55:48 INFO [Job status] job_id=image-176f27690a0d4936927289179c319f06 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
-10:55:49 INFO [Job status] job_id=image-176f27690a0d4936927289179c319f06 | HTTP 200 | status=completed progress=100 | poll=6 elapsed=0.53 s
-10:55:49 INFO [Generation complete] job_id=image-176f27690a0d4936927289179c319f06 | Ready to download
-10:55:49 INFO [Download] GET /v1/images/jobs/image-176f27690a0d4936927289179c319f06/content | job_id=image-176f27690a0d4936927289179c319f06
-10:55:49 INFO [Download response] job_id=image-176f27690a0d4936927289179c319f06 | HTTP 200 | type=application/json bytes=525514 | elapsed=0.003 s
-10:55:49 INFO [Decoded] job_id=image-176f27690a0d4936927289179c319f06 | 2 PNG image(s) from data[].b64_json
-10:55:49 INFO [Delete] DELETE /v1/images/jobs/image-176f27690a0d4936927289179c319f06 | job_id=image-176f27690a0d4936927289179c319f06
-10:55:49 INFO [Delete response] job_id=image-176f27690a0d4936927289179c319f06 | HTTP 200
-10:55:49 INFO [Passed] {"case": "b64_json_explicit_n2", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}, {"size": [256, 256], "format": "PNG", "sha256": "bae08d843b788af033f68b68f195b88012a857ae40a22ffc9f800b88a84bb05c"}]}
-10:55:49 INFO [Passed] {"case": "invalid_submissions_and_unknown_id"}
-10:55:49 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=8 response_format=omitted
-10:55:49 INFO [Submit response] HTTP 200 | elapsed=0.006 s
-10:55:49 INFO [Job created] job_id=image-40bd7ce3670d4d5b8c54f77990c79885 | status=queued | Submission connection closed
-10:55:49 INFO [Cancellation] Waiting for job_id=image-40bd7ce3670d4d5b8c54f77990c79885 to start
-10:55:49 INFO [Cancellation] job_id=image-40bd7ce3670d4d5b8c54f77990c79885 | status=in_progress, sending DELETE
-10:55:49 INFO [Delete] DELETE /v1/images/jobs/image-40bd7ce3670d4d5b8c54f77990c79885 | job_id=image-40bd7ce3670d4d5b8c54f77990c79885
-10:55:49 INFO [Delete response] job_id=image-40bd7ce3670d4d5b8c54f77990c79885 | HTTP 200
-10:55:49 INFO [Passed] {"case": "active_job_cancellation"}
-10:55:49 INFO [Synchronous generation] POST /v1/images/generations
-10:55:49 INFO [Saved] /results/image/synchronous.png
-10:55:49 INFO [Passed] {"case": "synchronous_image_regression", "size": [256, 256], "format": "PNG", "sha256": "d6a719c9daf7853a01335f1e3a08a2db1f15760db7d110962328ed473a57202b"}
-10:55:49 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=1 response_format=omitted
-10:55:49 INFO [Submit response] HTTP 200 | elapsed=0.006 s
-10:55:49 INFO [Job created] job_id=image-bb0ac5a92c7246e38ddb8b32817189d7 | status=queued | Submission connection closed
-10:55:49 INFO [Poll] GET /v1/images/jobs/image-bb0ac5a92c7246e38ddb8b32817189d7 | job_id=image-bb0ac5a92c7246e38ddb8b32817189d7
-10:55:49 INFO [Job status] job_id=image-bb0ac5a92c7246e38ddb8b32817189d7 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
-10:55:50 INFO [Job status] job_id=image-bb0ac5a92c7246e38ddb8b32817189d7 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
-10:55:50 INFO [Job status] job_id=image-bb0ac5a92c7246e38ddb8b32817189d7 | HTTP 200 | status=completed progress=100 | poll=3 elapsed=0.22 s
-10:55:50 INFO [Generation complete] job_id=image-bb0ac5a92c7246e38ddb8b32817189d7 | Ready to download
-10:55:50 INFO [Expiration] job_id=image-bb0ac5a92c7246e38ddb8b32817189d7 | Waiting for TTL cleanup
-10:56:02 INFO [Passed] {"case": "ttl_expiration"}
-10:56:02 INFO [Cleanup] Cleaning up 8 jobs from this run
-10:56:02 INFO [Report saved] /results/image/report.json
+11:12:08 INFO [Health check] GET http://127.0.0.1:18196/health
+11:12:08 INFO [Passed] {"case": "server_ready", "model": "/workspace/outputs/omni-async-media/models/tiny-sd"}
+11:12:08 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=4 response_format=file
+11:12:08 INFO [Submit response] HTTP 200 | elapsed=0.003 s
+11:12:08 INFO [Job created] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | status=queued | Submission connection closed
+11:12:08 INFO [Poll] GET /v1/images/jobs/image-d2f5d695a1db41cbb77ed48a26788e71 | job_id=image-d2f5d695a1db41cbb77ed48a26788e71
+11:12:08 INFO [Job status] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:12:08 INFO [Job status] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
+11:12:09 INFO [Job status] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | HTTP 200 | status=completed progress=100 | poll=6 elapsed=0.52 s
+11:12:09 INFO [Generation complete] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | Ready to download
+11:12:09 INFO [Download] GET /v1/images/jobs/image-d2f5d695a1db41cbb77ed48a26788e71/content | job_id=image-d2f5d695a1db41cbb77ed48a26788e71
+11:12:09 INFO [Download response] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | HTTP 200 | type=image/png bytes=196947 | elapsed=0.003 s
+11:12:09 INFO [Saved] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | /results/image/single.png
+11:12:09 INFO [Download] GET /v1/images/jobs/image-d2f5d695a1db41cbb77ed48a26788e71/content | job_id=image-d2f5d695a1db41cbb77ed48a26788e71
+11:12:09 INFO [Download response] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | HTTP 200 | type=image/png bytes=196947 | elapsed=0.002 s
+11:12:09 INFO [Passed] {"case": "single_image_and_closed_submit_connection", "size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}
+11:12:09 INFO [Delete] DELETE /v1/images/jobs/image-d2f5d695a1db41cbb77ed48a26788e71 | job_id=image-d2f5d695a1db41cbb77ed48a26788e71
+11:12:09 INFO [Delete response] job_id=image-d2f5d695a1db41cbb77ed48a26788e71 | HTTP 200
+11:12:09 INFO [Passed] {"case": "completed_job_deletion"}
+11:12:09 INFO [Submit] POST /v1/images/jobs | size=256x256 n=2 steps=2 response_format=file
+11:12:09 INFO [Submit response] HTTP 200 | elapsed=0.004 s
+11:12:09 INFO [Job created] job_id=image-8c9cf32033774c3fb9e2d1931659659c | status=queued | Submission connection closed
+11:12:09 INFO [Poll] GET /v1/images/jobs/image-8c9cf32033774c3fb9e2d1931659659c | job_id=image-8c9cf32033774c3fb9e2d1931659659c
+11:12:09 INFO [Job status] job_id=image-8c9cf32033774c3fb9e2d1931659659c | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:12:09 INFO [Job status] job_id=image-8c9cf32033774c3fb9e2d1931659659c | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.10 s
+11:12:09 INFO [Job status] job_id=image-8c9cf32033774c3fb9e2d1931659659c | HTTP 200 | status=completed progress=100 | poll=5 elapsed=0.42 s
+11:12:09 INFO [Generation complete] job_id=image-8c9cf32033774c3fb9e2d1931659659c | Ready to download
+11:12:09 INFO [Download] GET /v1/images/jobs/image-8c9cf32033774c3fb9e2d1931659659c/content | job_id=image-8c9cf32033774c3fb9e2d1931659659c
+11:12:09 INFO [Download response] job_id=image-8c9cf32033774c3fb9e2d1931659659c | HTTP 200 | type=application/zip bytes=334115 | elapsed=0.002 s
+11:12:09 INFO [Saved] job_id=image-8c9cf32033774c3fb9e2d1931659659c | /results/image/multiple.zip
+11:12:09 INFO [Passed] {"case": "multiple_image_zip", "images": [{"size": [256, 256], "format": "PNG", "sha256": "fde8ce4d0eb72bd839380d7a196ea7d758c880da40497ad5a2bfdb1e8ce5a080"}, {"size": [256, 256], "format": "PNG", "sha256": "0672ffcc0f5b99f92b7336b01e78e8667061286a10aa515a8607c1c770ce3566"}]}
+11:12:09 INFO [Delete] DELETE /v1/images/jobs/image-8c9cf32033774c3fb9e2d1931659659c | job_id=image-8c9cf32033774c3fb9e2d1931659659c
+11:12:09 INFO [Delete response] job_id=image-8c9cf32033774c3fb9e2d1931659659c | HTTP 200
+11:12:09 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=4 response_format=omitted
+11:12:09 INFO [Submit response] HTTP 200 | elapsed=0.005 s
+11:12:09 INFO [Job created] job_id=image-739ce833c4b84219a036115f8f538e49 | status=queued | Submission connection closed
+11:12:09 INFO [Poll] GET /v1/images/jobs/image-739ce833c4b84219a036115f8f538e49 | job_id=image-739ce833c4b84219a036115f8f538e49
+11:12:09 INFO [Job status] job_id=image-739ce833c4b84219a036115f8f538e49 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:12:09 INFO [Job status] job_id=image-739ce833c4b84219a036115f8f538e49 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
+11:12:09 INFO [Job status] job_id=image-739ce833c4b84219a036115f8f538e49 | HTTP 200 | status=completed progress=100 | poll=4 elapsed=0.32 s
+11:12:09 INFO [Generation complete] job_id=image-739ce833c4b84219a036115f8f538e49 | Ready to download
+11:12:09 INFO [Download] GET /v1/images/jobs/image-739ce833c4b84219a036115f8f538e49/content | job_id=image-739ce833c4b84219a036115f8f538e49
+11:12:09 INFO [Download response] job_id=image-739ce833c4b84219a036115f8f538e49 | HTTP 200 | type=application/json bytes=262871 | elapsed=0.003 s
+11:12:09 INFO [Decoded] job_id=image-739ce833c4b84219a036115f8f538e49 | 1 PNG image(s) from data[].b64_json
+11:12:09 INFO [Delete] DELETE /v1/images/jobs/image-739ce833c4b84219a036115f8f538e49 | job_id=image-739ce833c4b84219a036115f8f538e49
+11:12:09 INFO [Delete response] job_id=image-739ce833c4b84219a036115f8f538e49 | HTTP 200
+11:12:09 INFO [Passed] {"case": "b64_json_default_n1", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}]}
+11:12:09 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=4 response_format=b64_json
+11:12:09 INFO [Submit response] HTTP 200 | elapsed=0.006 s
+11:12:09 INFO [Job created] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | status=queued | Submission connection closed
+11:12:09 INFO [Poll] GET /v1/images/jobs/image-0135a4ee088b4d1180f7cc42d8495011 | job_id=image-0135a4ee088b4d1180f7cc42d8495011
+11:12:09 INFO [Job status] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:12:10 INFO [Job status] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
+11:12:10 INFO [Job status] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | HTTP 200 | status=completed progress=100 | poll=4 elapsed=0.32 s
+11:12:10 INFO [Generation complete] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | Ready to download
+11:12:10 INFO [Download] GET /v1/images/jobs/image-0135a4ee088b4d1180f7cc42d8495011/content | job_id=image-0135a4ee088b4d1180f7cc42d8495011
+11:12:10 INFO [Download response] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | HTTP 200 | type=application/json bytes=262871 | elapsed=0.003 s
+11:12:10 INFO [Decoded] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | 1 PNG image(s) from data[].b64_json
+11:12:10 INFO [Delete] DELETE /v1/images/jobs/image-0135a4ee088b4d1180f7cc42d8495011 | job_id=image-0135a4ee088b4d1180f7cc42d8495011
+11:12:10 INFO [Delete response] job_id=image-0135a4ee088b4d1180f7cc42d8495011 | HTTP 200
+11:12:10 INFO [Passed] {"case": "b64_json_explicit_n1", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}]}
+11:12:10 INFO [Submit] POST /v1/images/jobs | size=256x256 n=2 steps=4 response_format=omitted
+11:12:10 INFO [Submit response] HTTP 200 | elapsed=0.006 s
+11:12:10 INFO [Job created] job_id=image-bde7d37a60314c73a63179df770b0bbf | status=queued | Submission connection closed
+11:12:10 INFO [Poll] GET /v1/images/jobs/image-bde7d37a60314c73a63179df770b0bbf | job_id=image-bde7d37a60314c73a63179df770b0bbf
+11:12:10 INFO [Job status] job_id=image-bde7d37a60314c73a63179df770b0bbf | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:12:10 INFO [Job status] job_id=image-bde7d37a60314c73a63179df770b0bbf | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
+11:12:10 INFO [Job status] job_id=image-bde7d37a60314c73a63179df770b0bbf | HTTP 200 | status=completed progress=100 | poll=6 elapsed=0.52 s
+11:12:10 INFO [Generation complete] job_id=image-bde7d37a60314c73a63179df770b0bbf | Ready to download
+11:12:10 INFO [Download] GET /v1/images/jobs/image-bde7d37a60314c73a63179df770b0bbf/content | job_id=image-bde7d37a60314c73a63179df770b0bbf
+11:12:10 INFO [Download response] job_id=image-bde7d37a60314c73a63179df770b0bbf | HTTP 200 | type=application/json bytes=525516 | elapsed=0.002 s
+11:12:10 INFO [Decoded] job_id=image-bde7d37a60314c73a63179df770b0bbf | 2 PNG image(s) from data[].b64_json
+11:12:10 INFO [Delete] DELETE /v1/images/jobs/image-bde7d37a60314c73a63179df770b0bbf | job_id=image-bde7d37a60314c73a63179df770b0bbf
+11:12:10 INFO [Delete response] job_id=image-bde7d37a60314c73a63179df770b0bbf | HTTP 200
+11:12:10 INFO [Passed] {"case": "b64_json_default_n2", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}, {"size": [256, 256], "format": "PNG", "sha256": "bae08d843b788af033f68b68f195b88012a857ae40a22ffc9f800b88a84bb05c"}]}
+11:12:10 INFO [Submit] POST /v1/images/jobs | size=256x256 n=2 steps=4 response_format=b64_json
+11:12:10 INFO [Submit response] HTTP 200 | elapsed=0.003 s
+11:12:10 INFO [Job created] job_id=image-1a087906a4f142848f62d85f700c824c | status=queued | Submission connection closed
+11:12:10 INFO [Poll] GET /v1/images/jobs/image-1a087906a4f142848f62d85f700c824c | job_id=image-1a087906a4f142848f62d85f700c824c
+11:12:10 INFO [Job status] job_id=image-1a087906a4f142848f62d85f700c824c | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:12:10 INFO [Job status] job_id=image-1a087906a4f142848f62d85f700c824c | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
+11:12:11 INFO [Job status] job_id=image-1a087906a4f142848f62d85f700c824c | HTTP 200 | status=completed progress=100 | poll=6 elapsed=0.53 s
+11:12:11 INFO [Generation complete] job_id=image-1a087906a4f142848f62d85f700c824c | Ready to download
+11:12:11 INFO [Download] GET /v1/images/jobs/image-1a087906a4f142848f62d85f700c824c/content | job_id=image-1a087906a4f142848f62d85f700c824c
+11:12:11 INFO [Download response] job_id=image-1a087906a4f142848f62d85f700c824c | HTTP 200 | type=application/json bytes=525517 | elapsed=0.002 s
+11:12:11 INFO [Decoded] job_id=image-1a087906a4f142848f62d85f700c824c | 2 PNG image(s) from data[].b64_json
+11:12:11 INFO [Delete] DELETE /v1/images/jobs/image-1a087906a4f142848f62d85f700c824c | job_id=image-1a087906a4f142848f62d85f700c824c
+11:12:11 INFO [Delete response] job_id=image-1a087906a4f142848f62d85f700c824c | HTTP 200
+11:12:11 INFO [Passed] {"case": "b64_json_explicit_n2", "images": [{"size": [256, 256], "format": "PNG", "sha256": "0f38ac078b694cfd168f7142b18297b776605aa9a2a6824da30b984511542f86"}, {"size": [256, 256], "format": "PNG", "sha256": "bae08d843b788af033f68b68f195b88012a857ae40a22ffc9f800b88a84bb05c"}]}
+11:12:11 INFO [Passed] {"case": "invalid_submissions_and_unknown_id"}
+11:12:11 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=8 response_format=omitted
+11:12:11 INFO [Submit response] HTTP 200 | elapsed=0.004 s
+11:12:11 INFO [Job created] job_id=image-4f54ac9f59f04e7aa0bf45c1763d648f | status=queued | Submission connection closed
+11:12:11 INFO [Cancellation] Waiting for job_id=image-4f54ac9f59f04e7aa0bf45c1763d648f to start
+11:12:11 INFO [Cancellation] job_id=image-4f54ac9f59f04e7aa0bf45c1763d648f | status=in_progress, sending DELETE
+11:12:11 INFO [Delete] DELETE /v1/images/jobs/image-4f54ac9f59f04e7aa0bf45c1763d648f | job_id=image-4f54ac9f59f04e7aa0bf45c1763d648f
+11:12:11 INFO [Delete response] job_id=image-4f54ac9f59f04e7aa0bf45c1763d648f | HTTP 200
+11:12:11 INFO [Passed] {"case": "active_job_cancellation"}
+11:12:11 INFO [Synchronous generation] POST /v1/images/generations
+11:12:11 INFO [Saved] /results/image/synchronous.png
+11:12:11 INFO [Passed] {"case": "synchronous_image_regression", "size": [256, 256], "format": "PNG", "sha256": "d6a719c9daf7853a01335f1e3a08a2db1f15760db7d110962328ed473a57202b"}
+11:12:11 INFO [Submit] POST /v1/images/jobs | size=256x256 n=1 steps=1 response_format=omitted
+11:12:11 INFO [Submit response] HTTP 200 | elapsed=0.008 s
+11:12:11 INFO [Job created] job_id=image-a39772b502c54b23be55dd633ee37de3 | status=queued | Submission connection closed
+11:12:11 INFO [Poll] GET /v1/images/jobs/image-a39772b502c54b23be55dd633ee37de3 | job_id=image-a39772b502c54b23be55dd633ee37de3
+11:12:11 INFO [Job status] job_id=image-a39772b502c54b23be55dd633ee37de3 | HTTP 200 | status=queued progress=0 | poll=1 elapsed=0.00 s
+11:12:12 INFO [Job status] job_id=image-a39772b502c54b23be55dd633ee37de3 | HTTP 200 | status=in_progress progress=0 | poll=2 elapsed=0.11 s
+11:12:12 INFO [Job status] job_id=image-a39772b502c54b23be55dd633ee37de3 | HTTP 200 | status=completed progress=100 | poll=3 elapsed=0.21 s
+11:12:12 INFO [Generation complete] job_id=image-a39772b502c54b23be55dd633ee37de3 | Ready to download
+11:12:12 INFO [Expiration] job_id=image-a39772b502c54b23be55dd633ee37de3 | Waiting for TTL cleanup
+11:12:23 INFO [Passed] {"case": "ttl_expiration"}
+11:12:23 INFO [Cleanup] Cleaning up 8 jobs from this run
+11:12:23 INFO [Report saved] /results/image/report.json

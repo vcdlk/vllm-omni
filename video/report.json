@@ -47,7 +47,7 @@
   ],
   "jobs": [
     {
-      "id": "video_gen_ee2987beacb64bb59f95c2901179d192",
+      "id": "video_gen_8ee533c0324b4191a0639aad069f3ade",
       "payload": {
         "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
         "prompt": "A small boat on a calm lake",
@@ -58,34 +58,34 @@
         "guidance_scale": 1.0,
         "seed": 42
       },
-      "submit_seconds": 0.006486917001893744,
+      "submit_seconds": 0.006721915997331962,
       "result": {
         "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
         "prompt": "A small boat on a calm lake",
-        "id": "video_gen_ee2987beacb64bb59f95c2901179d192",
+        "id": "video_gen_8ee533c0324b4191a0639aad069f3ade",
         "object": "video",
         "status": "completed",
         "size": "64x64",
         "progress": 100,
         "seconds": "4",
         "quality": "default",
-        "completed_at": 1797303379,
-        "created_at": 1797303378,
+        "completed_at": 1797304360,
+        "created_at": 1797304360,
         "remixed_from_video_id": null,
         "error": null,
         "media_type": "video/mp4",
-        "expires_at": 1797303389,
-        "file_name": "video_gen_ee2987beacb64bb59f95c2901179d192.mp4",
-        "inference_time_s": 0.3111375830048928,
+        "expires_at": 1797304370,
+        "file_name": "video_gen_8ee533c0324b4191a0639aad069f3ade.mp4",
+        "inference_time_s": 0.19320408398925792,
         "fps": 8.0,
         "num_frames": 5,
         "duration_s": 0.625,
         "metrics": null,
         "stage_durations": {
-          "queue_wait_ms": 0.6961669860174879,
-          "stage_0_gen_ms": 281.10941700288095
+          "queue_wait_ms": 0.6078329897718504,
+          "stage_0_gen_ms": 166.08550000819378
         },
-        "peak_memory_mb": 2226.908515930176,
+        "peak_memory_mb": 2238.986618041992,
         "action": null,
         "lidar": null
       },
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "id": "video_gen_62b5efd3c67446f89e06ed286fb4902a",
+      "id": "video_gen_5161c152147e493fb87b9c588df074fd",
       "payload": {
         "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
         "prompt": "A small boat on a calm lake",
@@ -107,10 +107,10 @@
         "guidance_scale": 1.0,
         "seed": 42
       },
-      "submit_seconds": 0.0036814170016441494
+      "submit_seconds": 0.003656750006484799
     },
     {
-      "id": "video_gen_73bb0f0c11c54ff0bb122608e53102c3",
+      "id": "video_gen_edbc8fd832374c59a9b578f0f4eceea5",
       "payload": {
         "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
         "prompt": "A small boat on a calm lake",
@@ -121,34 +121,34 @@
         "guidance_scale": 1.0,
         "seed": 42
       },
-      "submit_seconds": 0.00401745799172204,
+      "submit_seconds": 0.004098624995094724,
       "result": {
         "model": "Erland/tiny-wan2.2-t2v-a14b-debug",
         "prompt": "A small boat on a calm lake",
-        "id": "video_gen_73bb0f0c11c54ff0bb122608e53102c3",
+        "id": "video_gen_edbc8fd832374c59a9b578f0f4eceea5",
         "object": "video",
         "status": "completed",
         "size": "64x64",
         "progress": 100,
         "seconds": "4",
         "quality": "default",
-        "completed_at": 1797303379,
-        "created_at": 1797303379,
+        "completed_at": 1797304360,
+        "created_at": 1797304360,
         "remixed_from_video_id": null,
         "error": null,
         "media_type": "video/mp4",
-        "expires_at": 1797303389,
-        "file_name": "video_gen_73bb0f0c11c54ff0bb122608e53102c3.mp4",
-        "inference_time_s": 0.018030999999609776,
+        "expires_at": 1797304370,
+        "file_name": "video_gen_edbc8fd832374c59a9b578f0f4eceea5.mp4",
+        "inference_time_s": 0.017692000008537434,
         "fps": 8.0,
         "num_frames": 5,
         "duration_s": 0.625,
         "metrics": null,
         "stage_durations": {
-          "queue_wait_ms": 0.2952490031020716,
-          "stage_0_gen_ms": 14.228667001589201
+          "queue_wait_ms": 0.25749999622348696,
+          "stage_0_gen_ms": 14.003833013703115
         },
-        "peak_memory_mb": 2237.8773803710938,
+        "peak_memory_mb": 2249.7679595947266,
         "action": null,
         "lidar": null
       },

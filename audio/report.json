@@ -1,0 +1,107 @@
+{
+  "base_url": "http://127.0.0.1:18201",
+  "cases": [
+    {
+      "case": "server_ready",
+      "model": "/results/tiny-stable-audio"
+    },
+    {
+      "case": "submit_poll_download",
+      "file": "/results/audio/result.wav",
+      "bytes": 705644,
+      "sha256": "e5bef6b4dcdb799641c9a6f7723ca5cc48910e645c9aaa8af5d9c4d9edcd2a81"
+    },
+    {
+      "case": "job_deletion"
+    },
+    {
+      "case": "job_cancellation",
+      "status_before_delete": "queued"
+    },
+    {
+      "case": "synchronous_audio",
+      "sample_rate": 44100,
+      "channels": 2
+    },
+    {
+      "case": "ttl_expiration"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4",
+      "payload": {
+        "model": "/results/tiny-stable-audio",
+        "input": "Gentle rain in a quiet forest",
+        "audio_length": 4,
+        "response_format": "wav",
+        "num_inference_steps": 4
+      },
+      "submit_seconds": 0.0032207499898504466,
+      "result": {
+        "id": "audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4",
+        "object": "audio",
+        "model": "/results/tiny-stable-audio",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797304480,
+        "completed_at": 1797304480,
+        "expires_at": 1797304490,
+        "error": null,
+        "media_type": "audio/wav",
+        "output_format": "wav",
+        "file_name": "audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4.wav",
+        "inference_time_s": 0.05562320799799636,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "completed"
+      ]
+    },
+    {
+      "id": "audio-d7bb8b6b9bad4781b771d69d5a930789",
+      "payload": {
+        "model": "/results/tiny-stable-audio",
+        "input": "Gentle rain in a quiet forest",
+        "audio_length": 4,
+        "response_format": "wav",
+        "num_inference_steps": 16
+      },
+      "submit_seconds": 0.0035313749976921827
+    },
+    {
+      "id": "audio-dc723e3840c34bbfbda106c18424b7ad",
+      "payload": {
+        "model": "/results/tiny-stable-audio",
+        "input": "Gentle rain in a quiet forest",
+        "audio_length": 4,
+        "response_format": "wav",
+        "num_inference_steps": 4
+      },
+      "submit_seconds": 0.003110874997219071,
+      "result": {
+        "id": "audio-dc723e3840c34bbfbda106c18424b7ad",
+        "object": "audio",
+        "model": "/results/tiny-stable-audio",
+        "status": "completed",
+        "progress": 100,
+        "created_at": 1797304480,
+        "completed_at": 1797304480,
+        "expires_at": 1797304490,
+        "error": null,
+        "media_type": "audio/wav",
+        "output_format": "wav",
+        "file_name": "audio-dc723e3840c34bbfbda106c18424b7ad.wav",
+        "inference_time_s": 0.02390183300303761,
+        "output_headers": {}
+      },
+      "observed_states": [
+        "queued",
+        "completed"
+      ]
+    }
+  ],
+  "passed": true,
+  "model": "/results/tiny-stable-audio"
+}

@@ -1,0 +1,260 @@
+/results/src/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+W1215 11:14:33.209000 43838 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+objc[43838]: Class AVFFrameReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11e1903e0) and /opt/homebrew/Cellar/ffmpeg/7.1.1_3/lib/libavdevice.61.3.100.dylib (0x127118328). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[43838]: Class AVFAudioReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11e190430) and /opt/homebrew/Cellar/ffmpeg/7.1.1_3/lib/libavdevice.61.3.100.dylib (0x127118378). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[43838]: Class AVFFrameReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11e1903e0) and /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.63.1.102.dylib (0x12c168328). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[43838]: Class AVFAudioReceiver is implemented in both /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/av/.dylibs/libavdevice.63.5.100.dylib (0x11e190430) and /workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.63.1.102.dylib (0x12c168378). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+W1215 11:14:34.871000 43838 torch/_library/triton.py:54] Triton not available, find_triton_kernels = []
+(MainProcess pid=43838) INFO 12-15 11:14:37 [serve.py:387] Detected diffusion model: /results/tiny-stable-audio
+(MainProcess pid=43838) INFO 12-15 11:14:37 [logo.py:52]        █     █     █▄   ▄█       ▄▀▀▀▀▄ █▄   ▄█ █▄    █ ▀█▀ 
+(MainProcess pid=43838) INFO 12-15 11:14:37 [logo.py:52]  ▄▄ ▄█ █     █     █ ▀▄▀ █  ▄▄▄  █    █ █ ▀▄▀ █ █ ▀▄  █  █  
+(MainProcess pid=43838) INFO 12-15 11:14:37 [logo.py:52]   █▄█▀ █     █     █     █       █    █ █     █ █   ▀▄█  █  
+(MainProcess pid=43838) INFO 12-15 11:14:37 [logo.py:52]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀        ▀▀▀▀  ▀     ▀ ▀     ▀ ▀▀▀ 
+(MainProcess pid=43838) INFO 12-15 11:14:37 [logo.py:52] 
+(APIServer pid=43838) INFO 12-15 11:14:37 [startup.py:38] vLLM server version 0.35.0, serving model /results/tiny-stable-audio
+(APIServer pid=43838) INFO 12-15 11:14:37 [startup.py:96] non-default args: {'model_tag': '/results/tiny-stable-audio', 'host': '127.0.0.1', 'port': 18201, 'model': '/results/tiny-stable-audio', 'dtype': 'float32'}
+(APIServer pid=43838) WARNING 12-15 11:14:37 [system_utils.py:289] Found ulimit of 2048 and failed to automatically increase with error current limit exceeds maximum limit. This can cause fd limit errors like `OSError: [Errno 24] Too many open files`. Consider increasing with ulimit -n
+(APIServer pid=43838) INFO 12-15 11:14:37 [omni_base.py:221] [AsyncOmni] Initializing with model /results/tiny-stable-audio
+(APIServer pid=43838) INFO 12-15 11:14:37 [omni_engine_base.py:207] [OmniEngine] Initializing with model /results/tiny-stable-audio
+/results/src/vllm_omni/config/omni_config.py:1792: FutureWarning: Diffusion config field 'diffusion_attention_backend' is deprecated; use 'diffusion_attention_config'.
+  normalized = normalize_omni_diffusion_kwargs(mixed_kwargs, apply_defaults=False)
+(APIServer pid=43838) INFO 12-15 11:14:37 [config_factory.py:798] Resolved generic diffusion final_output_type='audio' for model_class_name='StableAudioPipeline'.
+(APIServer pid=43838) INFO 12-15 11:14:37 [omni_engine_base.py:388] [OmniEngine] Launching Orchestrator thread with 1 stages
+(APIServer pid=43838) WARNING 12-15 11:14:37 [ring_globals.py:92] FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+(APIServer pid=43838) INFO 12-15 11:14:37 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['torch_mps', 'native'], fused_add_rms_norm=['torch_mps', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=43838) INFO 12-15 11:14:37 [platform.py:1037] Metal: chunked prefill enabled (paged attention), max_num_batched_tokens=2048
+(APIServer pid=43838) INFO 12-15 11:14:37 [platform.py:1183] Metal memory: 51.5GB total, 16.7GB available
+(APIServer pid=43838) INFO 12-15 11:14:37 [compilation.py:446] Enabled custom fusions: norm_quant
+(APIServer pid=43838) INFO 12-15 11:14:37 [diffusion_worker.py:584] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['torch_mps', 'native'], fused_add_rms_norm=['torch_mps', 'native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+[W1215 11:14:37.335923000 ProcessGroupGloo.cpp:612] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(APIServer pid=43838) INFO 12-15 11:14:37 [diffusion_worker.py:601] Worker 0: Initialized device and distributed environment.
+(APIServer pid=43838) INFO 12-15 11:14:37 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+(APIServer pid=43838) INFO 12-15 11:14:37 [parallel_state.py:831] SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+
+Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 11/11 [00:00<00:00, 16869.23it/s]
+/workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+(DiffusionWorker pid=43838) INFO 12-15 11:14:37 [selector.py:93] Resolved diffusion attention backend 'SDPA' for role='self' via attention_config.default
+
+Multi-thread loading shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Multi-thread loading shards: 100% Completed | 1/1 [00:00<00:00, 186.46it/s]
+
+(DiffusionWorker pid=43838) INFO 12-15 11:14:37 [diffusers_loader.py:1389] Loading weights took 0.01 seconds
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [diffusion_model_runner.py:498] Model loading took 0.0012 GiB and 0.712799 seconds
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [diffusion_model_runner.py:504] Model runner: Model loaded successfully.
+(DiffusionWorker pid=43838) WARNING 12-15 11:14:38 [diffusion_model_runner.py:562] Model runner: Platform mps:0 does not support torch inductor, skipping torch.compile.
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [diffusion_model_runner.py:615] Model runner: Initialization complete.
+(DiffusionWorker pid=43838) WARNING 12-15 11:14:38 [gpu_memory_utils.py:97] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [manager.py:233] Initializing LoRAManager: device=mps:0, dtype=torch.float32, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [diffusion_worker.py:525] Worker 0: Initialization complete.
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [uniproc_executor.py:76] Diffusion worker initialized in-process (uniproc executor)
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [diffusion_engine.py:536] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [diffusion_engine.py:2149] dummy run to warm up the model
+/workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/torchsde/_brownian/brownian_interval.py:608: UserWarning: Should have tb<=t1 but got tb=500.00006103515625 and t1=500.0.
+  warnings.warn(f"Should have {tb_name}<=t1 but got {tb_name}={tb} and t1={self._end}.")
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [inline_stage_diffusion_client.py:83] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [stage_runtime.py:1510] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [orchestrator.py:664] [Orchestrator] Starting event loop
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [orchestrator.py:1833] [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [omni_engine_base.py:421] [OmniEngine] Orchestrator ready with 1 stages
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [omni_base.py:242] [AsyncOmni] AsyncOmniEngine initialized in 1.11 seconds
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [omni_base.py:269] [AsyncOmni] Initialized with 1 stages for model /results/tiny-stable-audio
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [api_server.py:1135] Detected diffusion mode (1 diffusion stage(s))
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [api_server.py:1141] Supported tasks: {'audio_generate'}
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [serving.py:114] Robot OpenPI serving disabled for model /results/tiny-stable-audio
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [api_server.py:1262] Pure diffusion API server initialized for model: /results/tiny-stable-audio
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [api_server.py:605] Starting vLLM API server without a frontend LLM configuration on http://127.0.0.1:18201
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:189] Available routes are:
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /openapi.json, Methods: HEAD, GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /docs, Methods: HEAD, GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /redoc, Methods: HEAD, GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /load, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /version, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /health_generate, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /metrics, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /ping, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /ping, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /invocations, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/speech, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/speech/batch, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/generate, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/voices, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/voices, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/voices/{name}, Methods: DELETE
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/realtime/sessions, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /health, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/models, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/generations, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/jobs, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/speech/jobs, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/generate/jobs, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/speech/jobs, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/jobs, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/generate/jobs, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/speech/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/audio/generate/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/edits, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/images/segmentations, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/segmentations, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/depth, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/bodies, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/jobs, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/sync, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/jobs, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/jobs/{job_id}, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/jobs/{job_id}, Methods: DELETE
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/jobs/{job_id}/content, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/{video_id}, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/{video_id}, Methods: DELETE
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/videos/{video_id}/content, Methods: GET
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/omni/sleep, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/omni/wakeup, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:199] Route: /v1/run, Methods: POST
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:215] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:215] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:215] Route: /v1/realtime/video, Endpoint: streaming_video_output
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:215] Route: /v1/realtime, Endpoint: realtime_websocket
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:215] Route: /v1/live/sessions, Endpoint: live_sessions_websocket
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:215] Route: /v1/duplex, Endpoint: duplex_websocket
+(DiffusionWorker pid=43838) INFO 12-15 11:14:38 [launcher.py:215] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [43838]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:50488 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50490 - "POST /v1/audio/generate/jobs HTTP/1.1" 200 OK
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [serving_audio_generate.py:142] Audio generation request audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 HTTP/1.1" 200 OK
+/workspace/outputs/omni-mps-update-20261212/bundle-install-check/runtime/lib/python3.12/site-packages/torchsde/_brownian/brownian_interval.py:608: UserWarning: Should have tb<=t1 but got tb=500.00006103515625 and t1=500.0.
+  warnings.warn(f"Should have {tb_name}<=t1 but got {tb_name}={tb} and t1={self._end}.")
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [stats.py:1084] [OmniTiming] req=audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4-94eb0a0c total=0.04s engine=0.04s stages=[0:0.04s]
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4/content HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4/content HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs?limit=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/speech/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "DELETE /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4/content HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4/content HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50491 - "POST /v1/audio/generate/jobs HTTP/1.1" 200 OK
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [serving_audio_generate.py:142] Audio generation request audio-d7bb8b6b9bad4781b771d69d5a930789
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-d7bb8b6b9bad4781b771d69d5a930789 HTTP/1.1" 200 OK
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [orchestrator.py:954] [Orchestrator] Aborted request(s) ['audio-d7bb8b6b9bad4781b771d69d5a930789-ab51fa89']
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) audio-d7bb8b6b9bad4781b771d69d5a930789-ab51fa89
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [orchestrator.py:954] [Orchestrator] Aborted request(s) ['audio-d7bb8b6b9bad4781b771d69d5a930789-ab51fa89']
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [async_omni_base.py:639] [AsyncOmni] Aborted request(s) audio-d7bb8b6b9bad4781b771d69d5a930789-ab51fa89
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [async_omni.py:593] [AsyncOmni] Request audio-d7bb8b6b9bad4781b771d69d5a930789-ab51fa89 aborted.
+INFO:     127.0.0.1:50489 - "DELETE /v1/audio/generate/jobs/audio-d7bb8b6b9bad4781b771d69d5a930789 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-d7bb8b6b9bad4781b771d69d5a930789 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-d7bb8b6b9bad4781b771d69d5a930789/content HTTP/1.1" 404 Not Found
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [serving_audio_generate.py:142] Audio generation request audiogen-895712a827dba4ef
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [inline_stage_diffusion_client.py:182] request_id: audio-d7bb8b6b9bad4781b771d69d5a930789-ab51fa89 aborted: Request audio-d7bb8b6b9bad4781b771d69d5a930789-ab51fa89 aborted.
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [stats.py:1084] [OmniTiming] req=audiogen-895712a827dba4ef-aee1329a total=0.06s engine=0.06s stages=[0:0.02s]
+INFO:     127.0.0.1:50489 - "POST /v1/audio/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50492 - "POST /v1/audio/generate/jobs HTTP/1.1" 200 OK
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [serving_audio_generate.py:142] Audio generation request audio-dc723e3840c34bbfbda106c18424b7ad
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+(DiffusionWorker pid=43838) INFO 12-15 11:14:40 [stats.py:1084] [OmniTiming] req=audio-dc723e3840c34bbfbda106c18424b7ad-96fe961d total=0.02s engine=0.02s stages=[0:0.02s]
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "GET /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad/content HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "DELETE /v1/audio/generate/jobs/audio-14ffb2fc5a1d44d4b3d6e82703d5b0a4 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "DELETE /v1/audio/generate/jobs/audio-d7bb8b6b9bad4781b771d69d5a930789 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50489 - "DELETE /v1/audio/generate/jobs/audio-dc723e3840c34bbfbda106c18424b7ad HTTP/1.1" 404 Not Found
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [launcher.py:263] [shutdown] API server: shutdown triggered
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [launcher.py:276] [shutdown] API server: stopping engine client mode=abort timeout=0.0s
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [omni_base.py:811] [AsyncOmni] Shutting down
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [omni_engine_base.py:1010] [OmniEngine] Shutting down Orchestrator
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [orchestrator.py:861] [Orchestrator] Received shutdown signal
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [orchestrator.py:4325] [Orchestrator] Shutting down all 1 client(s)
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [stage_pool.py:2449] [StagePool] Stage 0 replica 0 shut down
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [launcher.py:285] [shutdown] API server: engine client stopped
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [launcher.py:288] [shutdown] API server: signalling HTTP server shutdown
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [launcher.py:311] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+(DiffusionWorker pid=43838) INFO 12-15 11:14:52 [omni_base.py:811] [AsyncOmni] Shutting down
