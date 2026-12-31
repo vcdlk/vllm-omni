@@ -5759,3 +5759,86 @@ async def test_empty_next_input_aborts_only_prewarmed_downstream(prewarmed: bool
     aborted = [index for index, client in enumerate(clients) if client.abort_calls]
     assert aborted == ([0, 1, 4] if prewarmed else [])
     assert clients[2].add_request_calls == []
+
+
+@pytest.mark.asyncio
+async def test_multistage_diffusion_lifecycle_routes_non_final_stages() -> None:
+    """Lifecycle events from intermediate diffusion stages reach the frontend without forwarding."""
+    from vllm_omni.diffusion.data import (
+        DIFFUSION_REQUEST_LIFECYCLE_KEY,
+        DIFFUSION_REQUEST_PROGRESS,
+        DIFFUSION_REQUEST_STARTED,
+    )
+
+    clients = [
+        FakeStageClient(stage_type="diffusion", final_output=False, final_output_type="custom"),
+        FakeStageClient(stage_type="diffusion", final_output=False, final_output_type="custom"),
+        FakeStageClient(stage_type="diffusion", final_output=True, final_output_type="video"),
+    ]
+    pools = _build_stage_pools([[client] for client in clients])
+    output_queue: asyncio.Queue = asyncio.Queue()
+    orchestrator = Orchestrator(
+        request_async_queue=asyncio.Queue(),
+        output_async_queue=output_queue,
+        rpc_async_queue=asyncio.Queue(),
+        stage_pools=pools,
+        stage_metadata=[stage_metadata_for_client(stage_id, pool.stage_client) for stage_id, pool in enumerate(pools)],
+    )
+    req_id = "req-egd-lifecycle"
+    req_state = OrchestratorRequestState(
+        request_id=req_id,
+        sampling_params_list=[OmniDiffusionSamplingParams(emit_request_lifecycle=True) for _ in clients],
+        final_stage_id=2,
+        final_output_stage_ids={2},
+    )
+    orchestrator.request_states[req_id] = req_state
+
+    stage0_started = OmniRequestOutput(
+        request_id=req_id,
+        finished=False,
+        _custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_STARTED},
+    )
+    stage1_progress = OmniRequestOutput(
+        request_id=req_id,
+        finished=False,
+        _custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_PROGRESS, "progress": 45},
+    )
+    stage2_started = OmniRequestOutput(
+        request_id=req_id,
+        finished=False,
+        _custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_STARTED},
+    )
+
+    await orchestrator._route_output(0, 0, stage0_started, req_state, None)
+    await orchestrator._route_output(1, 0, stage1_progress, req_state, None)
+    await orchestrator._route_output(2, 0, stage2_started, req_state, None)
+
+    routed = [output_queue.get_nowait(), output_queue.get_nowait(), output_queue.get_nowait()]
+    assert output_queue.empty()
+    assert [(msg.stage_id, msg.finished, msg.engine_outputs.custom_output) for msg in routed] == [
+        (0, False, {DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_STARTED}),
+        (1, False, {DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_PROGRESS, "progress": 45}),
+        (2, False, {DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_STARTED}),
+    ]
+    assert req_id in orchestrator.request_states
+    assert all(not client.add_request_calls for client in clients)
+
+    # Session-owned requests keep lifecycle events off the frontend output queue.
+    session_state = OrchestratorRequestState(
+        request_id="req-session",
+        sampling_params_list=[OmniDiffusionSamplingParams(emit_request_lifecycle=True)],
+        final_stage_id=2,
+        session_owned=True,
+    )
+    await orchestrator._route_output(
+        1,
+        0,
+        OmniRequestOutput(
+            request_id="req-session",
+            finished=False,
+            _custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_PROGRESS, "progress": 50},
+        ),
+        session_state,
+        None,
+    )
+    assert output_queue.empty()

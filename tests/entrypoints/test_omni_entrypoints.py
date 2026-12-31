@@ -319,6 +319,69 @@ def test_process_single_result_accepts_scalar_pooling_output(mocker):
     assert output.outputs == [pooling_output]
 
 
+def test_process_single_result_forwards_non_final_diffusion_lifecycle(mocker):
+    from vllm_omni.diffusion.data import (
+        DIFFUSION_REQUEST_LIFECYCLE_KEY,
+        DIFFUSION_REQUEST_PROGRESS,
+        DIFFUSION_REQUEST_STARTED,
+    )
+
+    base = _make_base()
+    base.collect_stage_metrics = False
+    base._enable_ar_profiler = False
+    base.engine.get_stage_metadata.return_value = StageRuntimeInfo(
+        stage_type="diffusion",
+        final_output=False,
+        final_output_type="custom",
+        model_stage="denoise",
+    )
+    base.prom_metrics = mocker.Mock()
+    base.mod_metrics = mocker.Mock()
+    base._publish_request_gauges = mocker.Mock()
+
+    metrics = mocker.Mock()
+    metrics.stage_events = {}
+    metrics.stage_first_ts = [None, None, None]
+    metrics.stage_last_ts = [None, None, None]
+    metrics.e2e_done = set()
+
+    for payload in (
+        {DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_STARTED},
+        {DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_PROGRESS, "progress": 45},
+    ):
+        result = SimpleNamespace(
+            request_id="req-egd",
+            stage_id=1,
+            replica_id=0,
+            stage_submit_ts=1.0,
+            metrics=None,
+            engine_outputs=OmniRequestOutput(
+                request_id="req-egd",
+                finished=False,
+                _custom_output=payload,
+            ),
+        )
+        output = base._process_single_result(result, 1, metrics, {}, 0.0, 2)
+        assert output is not None
+        assert output.finished is False
+        assert output.stage_id == 1
+        assert output.custom_output == payload
+
+    # Regular non-final outputs are still suppressed and stage timestamps stay untouched.
+    ordinary = SimpleNamespace(
+        request_id="req-egd",
+        stage_id=1,
+        replica_id=0,
+        stage_submit_ts=1.0,
+        metrics=None,
+        engine_outputs=OmniRequestOutput(request_id="req-egd", finished=True, _custom_output={"latents": 1}),
+    )
+    assert metrics.stage_first_ts == [None, None, None]
+    assert metrics.stage_last_ts == [None, None, None]
+    assert base._process_single_result(ordinary, 1, metrics, {}, 0.0, 2) is None
+    base._publish_request_gauges.assert_not_called()
+
+
 @pytest.mark.parametrize("typed", [False, True], ids=["legacy", "typed"])
 def test_resolve_sampling_params_list_preserves_stage_constraints(typed):
     from vllm_omni.config.omni_config import VllmOmniARStageConfig

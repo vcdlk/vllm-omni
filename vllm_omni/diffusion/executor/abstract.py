@@ -9,11 +9,13 @@ from concurrent.futures import Future
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
+from vllm.logger import init_logger
 from vllm.utils.import_utils import resolve_obj_by_qualname
 from vllm.v1.kv_cache_interface import KVCacheConfig, KVCacheSpec
 from vllm.v1.outputs import KVConnectorOutput
 
 from vllm_omni.diffusion.data import DiffusionOutput, OmniDiffusionConfig
+from vllm_omni.diffusion.progress import ProgressCallback
 from vllm_omni.diffusion.sched.interface import CachedRequestData
 
 if TYPE_CHECKING:
@@ -22,10 +24,22 @@ if TYPE_CHECKING:
     from vllm_omni.diffusion.worker.utils import BaseRunnerOutput
 
 
+logger = init_logger(__name__)
+
+
 class DiffusionExecutor(ABC):
     """Abstract base class for Diffusion executors."""
 
     uses_multiproc: bool = False
+    progress_callback: ProgressCallback | None = None
+
+    def _deliver_progress(self, result: tuple[tuple[str, ...], int]) -> None:
+        if self.progress_callback is not None:
+            try:
+                self.progress_callback(*result)
+            except Exception:
+                # An optional notification must not stop the result pump.
+                logger.warning_once("Failed to deliver diffusion progress")
 
     @staticmethod
     def get_class(od_config: OmniDiffusionConfig) -> type[DiffusionExecutor]:

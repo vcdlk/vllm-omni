@@ -42,6 +42,7 @@ from vllm_omni.diffusion.distributed.errors import DistributedExecutionError
 from vllm_omni.diffusion.executor.abstract import DiffusionExecutor
 from vllm_omni.diffusion.executor.async_output_cache import AsyncOutputFutureMixin
 from vllm_omni.diffusion.media import DiffusionMediaOutput
+from vllm_omni.diffusion.progress import progress_transport
 from vllm_omni.diffusion.request_streaming import request_chunk_transport
 from vllm_omni.diffusion.sched.request_scheduler import (
     build_rank_local_dp_extra_args_signature,
@@ -174,6 +175,18 @@ class _RayWorkerMetadata:
     ip: str = ""
 
 
+def _shutdown_ray_queue(chunk_queue: Any) -> None:
+    try:
+        chunk_queue.shutdown(force=True)
+    except TypeError:
+        try:
+            chunk_queue.shutdown()
+        except Exception as exc:
+            logger.warning("Failed to shut down Ray CHUNK_READY queue: %s", exc)
+    except Exception as exc:
+        logger.warning("Failed to shut down Ray CHUNK_READY queue: %s", exc)
+
+
 @dataclass
 class _RayExecutorResources:
     """Resources owned by the executor's finalizer."""
@@ -230,15 +243,7 @@ class _RayExecutorResources:
         chunk_queue = self.chunk_queue
         self.chunk_queue = None
         if chunk_queue is not None:
-            try:
-                chunk_queue.shutdown(force=True)
-            except TypeError:
-                try:
-                    chunk_queue.shutdown()
-                except Exception as exc:
-                    logger.warning("Failed to shut down Ray CHUNK_READY queue: %s", exc)
-            except Exception as exc:
-                logger.warning("Failed to shut down Ray CHUNK_READY queue: %s", exc)
+            _shutdown_ray_queue(chunk_queue)
 
         if self.owns_placement_group and self.placement_group is not None:
             try:
@@ -255,6 +260,8 @@ class RayDiffusionWorkerWrapper:
         self.rank = provisional_rank
         self.worker: WorkerWrapperBase | None = None
         self._chunk_queue = None
+        self._progress_pool: concurrent.futures.ThreadPoolExecutor | None = None
+        self._pending_progress: concurrent.futures.Future | None = None
         # Local cancel flags updated via the ``cancel`` concurrency group so a
         # mid-forward abort does not wait behind ``execute_rpc``.
         self._cancel_flags: dict[str, threading.Event] = {}
@@ -332,6 +339,15 @@ class RayDiffusionWorkerWrapper:
             getattr(od_config, "step_execution", False)
         )
 
+    def _try_progress(self, request_ids: tuple[str, ...], percent: int) -> None:
+        # Even Ray Queue.put_nowait waits for an actor RPC. Keep at most one in flight.
+        if self._chunk_queue is None or (self._pending_progress is not None and not self._pending_progress.done()):
+            return
+        if self._progress_pool is None:
+            self._progress_pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        msg = AsyncDiffusionOutput(kind=AsyncOutputKind.PROGRESS, result=(request_ids, percent))
+        self._pending_progress = self._progress_pool.submit(self._chunk_queue.put_nowait, msg)
+
     def _make_emit_chunk(self, request_id: str) -> Callable[[DiffusionOutput], None]:
         """CPU-copy a chunk onto the Ray queue. Never completes the execute RPC."""
 
@@ -379,26 +395,20 @@ class RayDiffusionWorkerWrapper:
         chunk_barrier_id: str | None = None
         cancel_token = bind_ray_cancel_table(self._cancel_flags)
         try:
+            sender = self._try_progress if should_reply and self._chunk_queue is not None else None
             if should_execute:
                 use_chunk_transport = (
                     method in _REQUEST_CHUNK_EXECUTE_METHODS and self._request_streaming_enabled() and should_reply
                 )
+                factory = self._make_emit_chunk if use_chunk_transport else None
+                with progress_transport(sender), request_chunk_transport(factory):
+                    result = self.worker.execute_method(method, *(args or ()), **(kwargs or {}))
                 if use_chunk_transport:
-                    with request_chunk_transport(self._make_emit_chunk):
-                        result = self.worker.execute_method(method, *(args or ()), **(kwargs or {}))
                     # Queue-order barrier: pump delivers every prior CHUNK_READY
                     # before signalling this id on the driver.
                     assert self._chunk_queue is not None
                     chunk_barrier_id = uuid.uuid4().hex
                     self._chunk_queue.put(_ChunkBarrier(barrier_id=chunk_barrier_id))
-                else:
-                    # Still bind a closed transport so accidental emits are no-ops
-                    # when this rank is not the reply owner.
-                    if method in _REQUEST_CHUNK_EXECUTE_METHODS and self._request_streaming_enabled():
-                        with request_chunk_transport(None):
-                            result = self.worker.execute_method(method, *(args or ()), **(kwargs or {}))
-                    else:
-                        result = self.worker.execute_method(method, *(args or ()), **(kwargs or {}))
         except DistributedExecutionError:
             logger.exception("Fatal distributed execution failure on Ray worker %s", self.rank)
             os._exit(1)
@@ -432,6 +442,8 @@ class RayDiffusionWorkerWrapper:
         threading.Event().wait()
 
     def shutdown(self) -> None:
+        if self._progress_pool is not None:
+            self._progress_pool.shutdown(wait=False, cancel_futures=True)
         self._chunk_queue = None
         worker, self.worker = self.worker, None
         if worker is not None:
@@ -478,7 +490,8 @@ class RayDiffusionExecutor(AsyncOutputFutureMixin, DiffusionExecutor):
 
         try:
             self._init_workers(placement_group)
-            self._init_chunk_streaming()
+            if self._uses_request_chunk_streaming():
+                self._init_chunk_streaming()
         except Exception:
             self._shutdown(graceful=False)
             raise
@@ -489,26 +502,53 @@ class RayDiffusionExecutor(AsyncOutputFutureMixin, DiffusionExecutor):
             getattr(self.od_config, "step_execution", False)
         )
 
-    def _init_chunk_streaming(self) -> None:
-        """Start the cross-node CHUNK_READY side channel when request streaming is on."""
-        if not self._uses_request_chunk_streaming():
+    def _ensure_progress_transport(self, scheduled: DiffusionSchedulerOutput) -> None:
+        if self.progress_callback is None or self._chunk_queue is not None:
             return
+        if any(new.req.sampling_params.emit_request_lifecycle for new in scheduled.scheduled_new_reqs):
+            try:
+                self._init_chunk_streaming()
+            except Exception:
+                logger.warning_once("Ray progress unavailable")
+
+    def _init_chunk_streaming(self) -> None:
+        """Start the shared cross-node transport for chunks and lifecycle events."""
         if RayQueue is None:
             raise ImportError("ray.util.queue.Queue is required for Ray request streaming")
-        self._chunk_queue = RayQueue(maxsize=0)
-        self._resources.chunk_queue = self._chunk_queue
-        ray.get(
-            [item.worker.set_chunk_queue.remote(self._chunk_queue) for item in self.workers],
-            timeout=_WORKER_INIT_TIMEOUT_S,
-        )
-        self._chunk_pump_stop.clear()
-        self._chunk_pump_thread = threading.Thread(
-            target=self._chunk_pump,
-            daemon=True,
-            name="ray-diffusion-chunk-pump",
-        )
-        self._chunk_pump_thread.start()
-        logger.info("Ray request CHUNK_READY queue and pump started")
+        streaming = self._uses_request_chunk_streaming()
+        queue = RayQueue(maxsize=0 if streaming else len(self.workers))
+        attached_workers: list[_RayWorkerMetadata] = []
+        try:
+            # Progress may miss the first update. Only reliable media needs a startup barrier.
+            attached = []
+            for item in self.workers:
+                attached.append(item.worker.set_chunk_queue.remote(queue))
+                attached_workers.append(item)
+            if streaming:
+                ray.get(attached, timeout=_WORKER_INIT_TIMEOUT_S)
+            self._chunk_pump_stop.clear()
+            pump_thread = threading.Thread(
+                target=self._chunk_pump,
+                daemon=True,
+                name="ray-diffusion-chunk-pump",
+            )
+            self._chunk_queue = queue
+            self._resources.chunk_queue = queue
+            self._chunk_pump_thread = pump_thread
+            pump_thread.start()
+        except Exception:
+            self._chunk_pump_stop.set()
+            self._chunk_queue = None
+            self._resources.chunk_queue = None
+            self._chunk_pump_thread = None
+            for item in attached_workers:
+                try:
+                    item.worker.set_chunk_queue.remote(None)
+                except Exception:
+                    pass
+            _shutdown_ray_queue(queue)
+            raise
+        logger.info("Ray diffusion event queue and pump started")
 
     @property
     def is_dead(self) -> bool:
@@ -695,6 +735,9 @@ class RayDiffusionExecutor(AsyncOutputFutureMixin, DiffusionExecutor):
             if not isinstance(msg, AsyncDiffusionOutput):
                 logger.error("Unexpected Ray chunk message type: %s", type(msg))
                 continue
+            if msg.kind == AsyncOutputKind.PROGRESS:
+                self._deliver_progress(msg.result)
+                continue
             if msg.kind != AsyncOutputKind.CHUNK_READY:
                 logger.error("Unexpected Ray chunk kind: %s", msg.kind)
                 continue
@@ -823,6 +866,7 @@ class RayDiffusionExecutor(AsyncOutputFutureMixin, DiffusionExecutor):
         from vllm_omni.diffusion.worker.utils import BatchRunnerOutput, RunnerOutput
 
         self._ensure_open()
+        self._ensure_progress_transport(scheduler_output)
         new_reqs = scheduler_output.scheduled_new_reqs
         for new_req in new_reqs:
             validate_new_request_data_identity(new_req)
@@ -937,6 +981,7 @@ class RayDiffusionExecutor(AsyncOutputFutureMixin, DiffusionExecutor):
         if uses_rank_local_dp_concurrency(self.od_config):
             return self.execute_request(scheduler_output)
 
+        self._ensure_progress_transport(scheduler_output)
         result = self.collective_rpc(
             "execute_model_batch",
             args=(scheduler_output, self.od_config),

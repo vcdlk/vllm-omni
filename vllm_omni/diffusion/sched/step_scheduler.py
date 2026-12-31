@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, Literal
 from vllm.logger import init_logger
 
 from vllm_omni.diffusion.mixfusion.scheduling import fits_chunk_budget
+from vllm_omni.diffusion.progress import ProgressCallback, ProgressReporter
 from vllm_omni.diffusion.request import OmniDiffusionRequest
 from vllm_omni.diffusion.sched.base_scheduler import BaseScheduler
 from vllm_omni.diffusion.sched.interface import (
@@ -29,6 +30,7 @@ logger = init_logger(__name__)
 class _StepProgress:
     current_step: int
     total_steps: int
+    reporter: ProgressReporter | None = None
     interaction_generation: int = 0
     scheduled_interaction_generation: int = 0
     wait_deadline: float | None = None  # None: runnable; inf: indefinite wait.
@@ -37,6 +39,8 @@ class _StepProgress:
 
 class StepScheduler(BaseScheduler):
     """Scheduler that advances each request by one denoise step per update."""
+
+    progress_callback: ProgressCallback | None = None
 
     def __init__(self) -> None:
         super().__init__()
@@ -110,7 +114,10 @@ class StepScheduler(BaseScheduler):
 
         request.sampling_params.step_index = current_step
         request_id = self._add_request_with_request_id(request_id, request)
-        self._request_progress[request_id] = _StepProgress(current_step=current_step, total_steps=total_steps)
+        progress = _StepProgress(current_step=current_step, total_steps=total_steps)
+        if self.progress_callback is not None and request.sampling_params.emit_request_lifecycle:
+            progress.reporter = ProgressReporter((request_id,), self.progress_callback)
+        self._request_progress[request_id] = progress
         logger.debug(
             "StepScheduler add_request: %s (step=%d/%d, waiting=%d)",
             request_id,
@@ -184,6 +191,12 @@ class StepScheduler(BaseScheduler):
 
             # We assume that the decoding stage is executed immediately after the denoising stage completes.
             progress.current_step = req_output.step_index
+            if progress.reporter is not None:
+                completed = (
+                    req_output.completed_steps if req_output.completed_steps is not None else progress.current_step
+                )
+                total = req_output.total_steps if req_output.total_steps is not None else progress.total_steps
+                progress.reporter.update(completed, total)
             state.req.sampling_params.step_index = req_output.step_index
             if req_output.finished:
                 terminal_statuses[request_id] = DiffusionRequestStatus.FINISHED_COMPLETED

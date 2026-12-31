@@ -1057,6 +1057,32 @@ def test_dp_wave_key_resolves_attention_schedules_against_the_service(monkeypatc
     executor.collective_rpc.assert_called_once()
 
 
+def test_progress_callback_failure_does_not_stop_result_pump():
+    executor = _make_executor()
+    executor.progress_callback = MagicMock(side_effect=RuntimeError("progress unavailable"))
+    pending = executor._rpc_futures["7"] = concurrent.futures.Future()
+    progress = AsyncDiffusionOutput(kind=AsyncOutputKind.PROGRESS, result=(("a",), 40))
+    result = AsyncDiffusionOutput(kind=AsyncOutputKind.RPC_RESULT, rpc_id="7", result="done")
+    executor._pump_stop.is_set = MagicMock(side_effect=[False, False, True])
+    executor._result_mq.dequeue = MagicMock(side_effect=[progress, result])
+
+    executor._result_pump()
+
+    executor.progress_callback.assert_called_once_with(("a",), 40)
+    assert pending.result(timeout=0) is result
+
+
+def test_progress_does_not_complete_rpc():
+    executor = _make_executor()
+    executor.progress_callback = MagicMock()
+    pending = executor._rpc_futures["7"] = concurrent.futures.Future()
+    msg = AsyncDiffusionOutput(kind=AsyncOutputKind.PROGRESS, result=(("a", "b"), 40), rpc_id="7")
+    _feed_one_msg_to_pump(executor, msg)
+    executor.progress_callback.assert_called_once_with(("a", "b"), 40)
+    assert not pending.done()
+    assert executor._sync_result_buffer.empty()
+
+
 def test_result_pump_routes_chunk_ready_without_completing_rpc():
     executor = _make_executor()
     rpc_future: concurrent.futures.Future = concurrent.futures.Future()

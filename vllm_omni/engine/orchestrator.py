@@ -53,7 +53,7 @@ from vllm_omni.data_entry_keys import (
     FIRST_AUDIO_REQUIRED_KEY,
     RETURN_STAGE_PAYLOAD_KEY,
 )
-from vllm_omni.diffusion.data import is_diffusion_request_started_output
+from vllm_omni.diffusion.data import is_diffusion_lifecycle_output
 from vllm_omni.distributed.omni_connectors.utils.config import stage_receives_chunks
 from vllm_omni.distributed.omni_connectors.utils.kv_utils import PER_SAMPLE_KV_COUNT_KEY
 from vllm_omni.distributed.weight_sharing.runtime import SharingRuntime
@@ -1636,7 +1636,7 @@ class OrchestratorBase:
                                 idle = False
                                 continue
 
-                            if not is_diffusion_request_started_output(diffusion_output):
+                            if not is_diffusion_lifecycle_output(diffusion_output):
                                 diffusion_output = await pool.process_diffusion_output(diffusion_output)
                                 pool.record_output_timestamps([diffusion_output])
                             processed = [diffusion_output]
@@ -1906,7 +1906,7 @@ class OrchestratorBase:
                         if self._absorb_diffusion_metrics(stage_id, replica_id, payload):
                             self._orch_monitor.note_loop(idle=False)
                             continue
-                        if not is_diffusion_request_started_output(payload):
+                        if not is_diffusion_lifecycle_output(payload):
                             payload = await pool.process_diffusion_output(payload)
                             pool.record_output_timestamps([payload])
                         processed = [payload]
@@ -1990,7 +1990,7 @@ class OrchestratorBase:
 
             stage_metrics = None
             segment_finished = req_state.streaming.enabled and req_state.streaming.segment(stage_id).finished
-            if output.finished or segment_finished:
+            if not is_diffusion_lifecycle_output(output) and (output.finished or segment_finished):
                 stage_metrics = self._attach_finished_stage_metrics(stage_id, replica_id, output, req_state)
 
             await self._route_output(stage_id, replica_id, output, req_state, stage_metrics)
@@ -2725,6 +2725,24 @@ class OrchestratorBase:
         req_id = output.request_id
         finished = output.finished
         submit_ts = req_state.stage_submit_ts.get(stage_id)
+        if is_diffusion_lifecycle_output(output):
+            if (
+                not req_state.session_owned
+                and not self._cfg_tracker.is_companion(req_id)
+                and req_state.yield_stage_id is None
+            ):
+                await self.output_async_queue.put(
+                    OutputMessage(
+                        request_id=req_id,
+                        stage_id=stage_id,
+                        replica_id=replica_id,
+                        engine_outputs=output,
+                        metrics=None,
+                        finished=False,
+                        stage_submit_ts=submit_ts,
+                    )
+                )
+            return
         segment_finished = req_state.streaming.enabled and req_state.streaming.segment(stage_id).finished
         if req_state.trace is not None:
             if stage_id not in req_state.trace.first_outputs and self.stage_pools[stage_id].has_non_empty_output(

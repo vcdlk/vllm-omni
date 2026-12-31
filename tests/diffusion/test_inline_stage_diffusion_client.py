@@ -125,11 +125,12 @@ def test_inline_dispatch_preserves_payload_sender_info(client, mock_engine, stre
 
 
 @pytest.mark.asyncio
-async def test_inline_non_streaming_dispatches_lifecycle_before_final(client, mock_engine):
+@pytest.mark.parametrize("event", [DIFFUSION_REQUEST_STARTED, "progress"])
+async def test_inline_non_streaming_dispatches_lifecycle_before_final(client, mock_engine, event):
     lifecycle = OmniRequestOutput.from_diffusion(
         request_id="req-lifecycle",
         images=[],
-        custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_STARTED},
+        custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: event},
         finished=False,
     )
     intermediate = OmniRequestOutput.from_diffusion(

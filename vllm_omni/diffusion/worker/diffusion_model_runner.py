@@ -87,6 +87,7 @@ from vllm_omni.diffusion.offloader.config import (
     resolve_offload_strategy,
 )
 from vllm_omni.diffusion.postprocess.device_reduction import prepare_diffusion_media_for_transport
+from vllm_omni.diffusion.progress import ProgressReporter
 from vllm_omni.diffusion.registry import _NO_CACHE_ACCELERATION, DiffusionModelRegistry
 from vllm_omni.diffusion.request import OmniDiffusionRequest
 from vllm_omni.diffusion.request_streaming import request_chunk_emitter
@@ -1290,7 +1291,9 @@ class DiffusionModelRunner(DiffusionStagePayloadMixin):
                     from_request=any(req.sampling_params.attention_schedule is not None for req in reqs),
                     trace=attention_schedule_trace,
                 ),
-                count_denoise_steps(enabled=summary_enabled) as denoise_steps,
+                count_denoise_steps(
+                    enabled=summary_enabled, reporter=ProgressReporter.for_batch(reqs)
+                ) as denoise_steps,
                 track_prompt_embed_cache_stats(prompt_cache_stats),
             ):
                 with record_function(record_name):
@@ -2153,6 +2156,20 @@ class DiffusionModelRunner(DiffusionStagePayloadMixin):
                             if finished and result is not None:
                                 self._maybe_empty_cache_before_stage_end([req], [result])
                                 self._maybe_send_stage_payload([req], [result])  # type: ignore[list-item]
+                            is_chunked = req.chunk_num_steps is not None or req.total_chunks != 1
+                            if is_chunked:
+                                completed_steps: int | None = req.num_completed_steps
+                                if req.total_chunks is None:
+                                    total_steps: int | None = 0
+                                elif req.total_denoise_steps is not None:
+                                    total_steps = req.total_denoise_steps
+                                elif req.chunk_num_steps is not None:
+                                    total_steps = req.total_chunks * req.chunk_num_steps
+                                else:
+                                    total_steps = req.total_steps
+                            else:
+                                completed_steps = None
+                                total_steps = None
                             runner_output_list.append(
                                 RunnerOutput(
                                     request_id=req.request_id,
@@ -2161,6 +2178,8 @@ class DiffusionModelRunner(DiffusionStagePayloadMixin):
                                     result=result,
                                     streaming_media_duration=streaming_media_duration,
                                     streaming_next_media_duration=streaming_next_media_duration,
+                                    completed_steps=completed_steps,
+                                    total_steps=total_steps,
                                 )
                             )
                         except Exception as per_req_exc:

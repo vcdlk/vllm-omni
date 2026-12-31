@@ -187,6 +187,7 @@ class StepRequestState:
     step_in_chunk: int = 0
     total_chunks: int | None = 1
     chunk_num_steps: int | None = None
+    total_denoise_steps: int | None = None
 
     # ── Optional interaction information in streaming output mode ──
     interaction_sessions: dict[str, InteractionSession] = field(default_factory=dict)  # Modality -> transition progress
@@ -301,6 +302,8 @@ class RunnerOutput(BaseRunnerOutput):
     wait_for_interaction: StepWait | None = None
     streaming_media_duration: float = 0.0
     streaming_next_media_duration: float = 0.0
+    completed_steps: int | None = None
+    total_steps: int | None = None
 
     def get_request_output(self, request_id: str) -> RunnerOutput | None:
         return self if self.request_id == request_id else None

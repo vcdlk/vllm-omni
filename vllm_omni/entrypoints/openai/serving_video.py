@@ -24,6 +24,7 @@ from vllm_omni.diffusion.data import is_diffusion_request_started_output
 from vllm_omni.diffusion.model_metadata import DiffusionModelMetadata, get_diffusion_model_metadata
 from vllm_omni.diffusion.utils.media_utils import count_mp4_frames, normalize_preencode_batch_frames
 from vllm_omni.entrypoints.async_omni import ABORT_TIMEOUT_S, AsyncOmni
+from vllm_omni.entrypoints.openai.generation_jobs import consume_job_progress
 from vllm_omni.entrypoints.openai.protocol.videos import (
     DEFAULT_FPS,
     VideoAction,
@@ -993,6 +994,8 @@ class OmniOpenAIServingVideo:
                 if on_started is not None and not started_notified:
                     await on_started()
                     started_notified = True
+                continue
+            if on_started is not None and await consume_job_progress(request_id, output):
                 continue
             result = output
 

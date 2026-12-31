@@ -231,6 +231,84 @@ def test_request_started_output_is_emitted_only_for_opted_in_requests() -> None:
     assert formatted.finished is False
 
 
+@pytest.mark.cpu
+@pytest.mark.parametrize("disabled", [False, True])
+def test_batch_progress_is_opt_in_and_throttled(monkeypatch, disabled):
+    from vllm_omni.diffusion.models.progress_bar import ProgressBarMixin, count_denoise_steps
+    from vllm_omni.diffusion.progress import ProgressReporter, progress_transport
+
+    scheduled = _make_request_mode_sched_output("a", "b", "untracked")
+    requests = [item.req for item in scheduled.scheduled_new_reqs]
+    for request in requests[:2]:
+        request.sampling_params.emit_request_lifecycle = True
+
+    engine = object.__new__(DiffusionEngine)
+    emitted = []
+    engine._put_output = lambda rid, out: emitted.append((rid, out))
+    pipeline = ProgressBarMixin()
+    pipeline.set_progress_bar_config(disable=disabled)
+    now = 1.0
+    monkeypatch.setattr("vllm_omni.diffusion.progress.time", SimpleNamespace(monotonic=lambda: now))
+    with progress_transport(engine._on_progress):
+        reporter = ProgressReporter.for_batch(requests)
+        with count_denoise_steps(enabled=False, reporter=reporter) as steps:
+            assert steps is None
+            with pipeline.progress_bar(total=100) as bar:
+                bar.update(4)
+                assert not emitted
+                bar.update()
+                bar.update(45)
+                assert len(emitted) == 2
+                now += 0.21
+                bar.update(50)
+    assert ProgressReporter.for_batch(requests) is None
+    assert [rid for rid, _ in emitted] == ["a", "b", "a", "b"]
+    assert [out.custom_output["progress"] for _, out in emitted] == [5, 5, 99, 99]
+    [formatted] = engine.postprocess_output(requests[0], emitted[0][1])
+    assert formatted.custom_output == {DIFFUSION_REQUEST_LIFECYCLE_KEY: "progress", "progress": 5}
+    assert not formatted.finished
+
+
+@pytest.mark.cpu
+@pytest.mark.parametrize("disabled", [False, True])
+def test_scoped_progress_aggregates_multi_chunk_bars_and_suppresses_unknown_total(monkeypatch, disabled):
+    from vllm_omni.diffusion.models.progress_bar import ProgressBarMixin, count_denoise_steps
+    from vllm_omni.diffusion.progress import ProgressReporter, denoise_progress_scope, progress_transport
+
+    scheduled = _make_request_mode_sched_output("chunked")
+    requests = [item.req for item in scheduled.scheduled_new_reqs]
+    requests[0].sampling_params.emit_request_lifecycle = True
+
+    pipeline = ProgressBarMixin()
+    pipeline.set_progress_bar_config(disable=disabled)
+    now = 1.0
+    monkeypatch.setattr("vllm_omni.diffusion.progress.time", SimpleNamespace(monotonic=lambda: now))
+
+    emitted: list[int] = []
+    with progress_transport(lambda _ids, pct: emitted.append(pct)):
+        reporter = ProgressReporter.for_batch(requests)
+        with count_denoise_steps(enabled=True, reporter=reporter) as steps, denoise_progress_scope(12):
+            for _chunk in range(3):
+                with pipeline.progress_bar(total=4) as bar:
+                    for _ in range(4):
+                        now += 0.5
+                        bar.update()
+        assert steps == [12]
+    assert emitted == [8, 16, 25, 33, 41, 50, 58, 66, 75, 83, 91, 99]
+
+    emitted.clear()
+    with progress_transport(lambda _ids, pct: emitted.append(pct)):
+        reporter = ProgressReporter.for_batch(requests)
+        with count_denoise_steps(enabled=True, reporter=reporter) as steps, denoise_progress_scope(None):
+            for _chunk in range(2):
+                with pipeline.progress_bar(total=4) as bar:
+                    for _ in range(4):
+                        now += 0.5
+                        bar.update()
+        assert steps == [8]
+    assert emitted == []
+
+
 class TestRequestBatchCapability:
     pytestmark = [pytest.mark.core_model, pytest.mark.diffusion, pytest.mark.cpu]
 

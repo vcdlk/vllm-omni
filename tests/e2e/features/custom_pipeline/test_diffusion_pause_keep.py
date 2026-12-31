@@ -32,7 +32,7 @@ import pytest
 from vllm.device_allocator.cumem import CuMemAllocator
 
 from tests.helpers.mark import hardware_test
-from vllm_omni.diffusion.data import is_diffusion_request_started_output
+from vllm_omni.diffusion.data import is_diffusion_lifecycle_output, is_diffusion_request_started_output
 from vllm_omni.entrypoints.async_omni import AsyncOmni
 from vllm_omni.inputs.data import OmniDiffusionSamplingParams
 
@@ -84,6 +84,8 @@ async def _generate(
     ):
         if is_diffusion_request_started_output(output):
             events[request_id]["started"] = time.monotonic()
+            continue
+        if is_diffusion_lifecycle_output(output):
             continue
         final = output
     events[request_id]["finished"] = time.monotonic()

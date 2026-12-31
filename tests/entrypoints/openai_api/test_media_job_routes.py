@@ -196,6 +196,10 @@ def test_delete_running_image_aborts_generation(client, image_engine, status):
     async def generate(**kwargs):
         if status == "in_progress":
             yield OmniRequestOutput(finished=False, _custom_output={"_diffusion_request_lifecycle": "started"})
+            for percent in (45, 25, 100):
+                yield OmniRequestOutput(
+                    finished=False, _custom_output={"_diffusion_request_lifecycle": "progress", "progress": percent}
+                )
         waiting.set()
         try:
             await asyncio.Future()
@@ -207,7 +211,9 @@ def test_delete_running_image_aborts_generation(client, image_engine, status):
     job_id = client.post("/v1/images", json={"prompt": "robot"}).json()["id"]
     assert waiting.wait(2)
     path = f"/v1/images/{job_id}"
-    assert client.get(path).json()["status"] == status
+    record = client.get(path).json()
+    assert record["status"] == status
+    assert record["progress"] == (45 if status == "in_progress" else 0)
     assert client.delete(path).json() == {"id": job_id, "object": "image.deleted", "deleted": True}
     client.app.state.engine_client.abort.assert_awaited_once_with(job_id, timeout=api_server.VIDEO_ABORT_TIMEOUT_S)
     assert cancelled.is_set()

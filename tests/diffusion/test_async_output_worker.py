@@ -106,6 +106,23 @@ class TestResultQueueSingleWriter:
         assert len(detector.messages) == 40
 
 
+@pytest.mark.parametrize("error", [TimeoutError, RuntimeError])
+def test_worker_sends_progress_on_output_thread_without_backlog(mocker, error):
+    proc = _make_worker_proc()
+    mocker.patch("vllm_omni.diffusion.worker.diffusion_worker.torch")
+    proc._try_progress(("req",), 5)
+    proc._try_progress(("req",), 10)
+    proc.result_mq.enqueue.assert_not_called()
+    proc.result_mq.enqueue.side_effect = error
+    proc._async_output_queue.put(None)
+    proc._async_output_loop()
+    proc.result_mq.enqueue.assert_called_once()
+    message = proc.result_mq.enqueue.call_args.args[0]
+    assert message.kind == AsyncOutputKind.PROGRESS
+    assert message.result == (("req",), 5)
+    assert proc.result_mq.enqueue.call_args.kwargs == {"timeout": 0}
+
+
 class TestGenerateAsyncOutputId:
     """Test _generate_async_output_id uniqueness."""
 

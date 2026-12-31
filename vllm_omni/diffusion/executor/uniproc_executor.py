@@ -31,6 +31,7 @@ from vllm.v1.engine.exceptions import EngineDeadError
 
 from vllm_omni.diffusion.data import DiffusionOutput
 from vllm_omni.diffusion.executor.abstract import DiffusionExecutor
+from vllm_omni.diffusion.progress import progress_transport
 from vllm_omni.diffusion.worker.utils import BaseRunnerOutput, BatchRunnerOutput, RunnerOutput
 from vllm_omni.platforms import current_omni_platform
 
@@ -113,7 +114,8 @@ class UniProcDiffusionExecutor(DiffusionExecutor):
                 "the worker runs on the calling thread, so a hung call blocks it."
             )
         try:
-            result = worker.execute_method(method, *(args or ()), **(kwargs or {}))
+            with progress_transport(self.progress_callback):
+                result = worker.execute_method(method, *(args or ()), **(kwargs or {}))
             if isinstance(result, DiffusionOutput):
                 result._record_device_ready()
             elif isinstance(result, RunnerOutput):

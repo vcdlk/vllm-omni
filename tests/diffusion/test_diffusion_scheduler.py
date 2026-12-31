@@ -2087,6 +2087,58 @@ class TestStepScheduler:
 
         assert decision.should_wait is False
 
+    def test_progress_is_opt_in(self):
+        updates = []
+        self.scheduler.progress_callback = lambda ids, percent: updates.append((ids, percent))
+        for enabled in (False, True):
+            request = _make_step_request(str(enabled), num_inference_steps=4)
+            request.sampling_params.emit_request_lifecycle = enabled
+            req_id = self.scheduler.add_request(request)
+            output = _make_step_output(req_id, step_index=1, finished=True)
+            self.scheduler.update_from_output(self.scheduler.schedule(), output)
+        assert updates == [(("True",), 25)]
+
+    def test_chunked_step_progress_uses_explicit_completed_and_total_steps(self, monkeypatch):
+        now = 1.0
+        monkeypatch.setattr("vllm_omni.diffusion.progress.time", SimpleNamespace(monotonic=lambda: now))
+        updates = []
+        self.scheduler.progress_callback = lambda ids, percent: updates.append((ids, percent))
+
+        request = _make_step_request("chunked", num_inference_steps=4)
+        request.sampling_params.emit_request_lifecycle = True
+        req_id = self.scheduler.add_request(request)
+
+        for chunk in range(3):
+            for step_in_chunk in range(1, 5):
+                now += 0.5
+                completed = chunk * 4 + step_in_chunk
+                finished = completed == 12
+                # Chunked models reset step_index to 0 at chunk boundaries before the last chunk finishes.
+                reported_step_index = 0 if (step_in_chunk == 4 and not finished) else step_in_chunk
+                sched_out = self.scheduler.schedule()
+                runner_out = RunnerOutput(
+                    request_id=req_id,
+                    step_index=reported_step_index,
+                    finished=finished,
+                    completed_steps=completed,
+                    total_steps=12,
+                )
+                self.scheduler.update_from_output(sched_out, runner_out)
+
+        assert [pct for _, pct in updates] == [8, 16, 25, 33, 41, 50, 58, 66, 75, 83, 91, 99]
+
+        # Open-ended chunked requests with unknown total_steps (0) do not emit misleading progress.
+        updates.clear()
+        open_req = _make_step_request("open", num_inference_steps=4)
+        open_req.sampling_params.emit_request_lifecycle = True
+        open_id = self.scheduler.add_request(open_req)
+        sched_out = self.scheduler.schedule()
+        self.scheduler.update_from_output(
+            sched_out,
+            RunnerOutput(request_id=open_id, step_index=1, finished=True, completed_steps=1, total_steps=0),
+        )
+        assert updates == []
+
     def test_single_request_step_lifecycle(self) -> None:
         request = _make_step_request("step", num_inference_steps=3)
         req_id = self.scheduler.add_request(request)

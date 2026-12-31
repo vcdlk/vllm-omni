@@ -659,11 +659,12 @@ class AbortTrackingOmni(FakeAsyncOmni):
 
     async def generate(self, prompt, request_id, sampling_params_list):
         del prompt, request_id, sampling_params_list
-        self.entered.set()
         yield MockVideoResult(
             [],
             custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_STARTED},
         )
+        yield MockVideoResult([], custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: "progress", "progress": 60})
+        self.entered.set()
         await asyncio.Future()
 
     async def abort(self, request_id, *, timeout=None):
@@ -4142,7 +4143,8 @@ def test_delete_aborts_engine_request_before_cancelling_task(test_client):
     assert create_resp.status_code == 200
     video_id = create_resp.json()["id"]
     assert engine.entered.wait(timeout=2.0)
-    _wait_for_status(test_client, video_id, VideoGenerationStatus.IN_PROGRESS.value)
+    record = _wait_for_status(test_client, video_id, VideoGenerationStatus.IN_PROGRESS.value)
+    assert record["progress"] == 60
 
     delete_resp = test_client.delete(f"/v1/videos/{video_id}")
     assert delete_resp.status_code == 200

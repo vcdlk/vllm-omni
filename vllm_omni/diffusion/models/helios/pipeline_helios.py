@@ -39,6 +39,7 @@ from vllm_omni.diffusion.models.interface import SupportsComponentDiscovery
 from vllm_omni.diffusion.models.progress_bar import ProgressBarMixin
 from vllm_omni.diffusion.models.utils import calculate_shift
 from vllm_omni.diffusion.profiler.diffusion_pipeline_profiler import DiffusionPipelineProfilerMixin
+from vllm_omni.diffusion.progress import denoise_progress_scope
 from vllm_omni.diffusion.request import OmniDiffusionRequest
 from vllm_omni.diffusion.worker.request_batch import DiffusionRequestBatch
 from vllm_omni.platforms import current_omni_platform
@@ -646,6 +647,18 @@ class HeliosPipeline(
         state.chunk_index = 0
         state.step_in_chunk = 0
         state.total_chunks = num_latent_chunk
+        is_amplify_first_chunk = bool(extra.get("is_amplify_first_chunk", False))
+        is_enable_stage2 = bool(extra.get("is_enable_stage2", False))
+        pyramid_num_inference_steps_list = extra.get("pyramid_num_inference_steps_list", [10, 10, 10])
+        pyramid_num_stages = int(extra.get("pyramid_num_stages", 3))
+        state.total_denoise_steps = self._compute_total_denoise_steps(
+            num_latent_chunk=num_latent_chunk,
+            num_steps=num_steps,
+            is_enable_stage2=is_enable_stage2,
+            pyramid_num_stages=pyramid_num_stages,
+            pyramid_num_inference_steps_list=pyramid_num_inference_steps_list,
+            is_amplify_first_chunk=is_amplify_first_chunk,
+        )
         state.extra.update(
             {
                 "attention_kwargs": extra.get("attention_kwargs", {}) or {},
@@ -662,8 +675,8 @@ class HeliosPipeline(
                 "indices_latents_history_long": indices_latents_history_long.unsqueeze(0),
                 "indices_latents_history_mid": indices_latents_history_mid.unsqueeze(0),
                 "indices_latents_history_short": indices_latents_history_short.unsqueeze(0),
-                "is_amplify_first_chunk": bool(extra.get("is_amplify_first_chunk", False)),
-                "is_enable_stage2": bool(extra.get("is_enable_stage2", False)),
+                "is_amplify_first_chunk": is_amplify_first_chunk,
+                "is_enable_stage2": is_enable_stage2,
                 "is_skip_first_chunk": bool(extra.get("is_skip_first_chunk", False)),
                 "keep_first_frame": keep_first_frame,
                 "latents_mean": latents_mean,
@@ -673,8 +686,8 @@ class HeliosPipeline(
                 "num_latent_frames_per_chunk": num_latent_frames_per_chunk,
                 "num_steps": num_steps,
                 "output_type": output_type,
-                "pyramid_num_inference_steps_list": extra.get("pyramid_num_inference_steps_list", [10, 10, 10]),
-                "pyramid_num_stages": int(extra.get("pyramid_num_stages", 3)),
+                "pyramid_num_inference_steps_list": pyramid_num_inference_steps_list,
+                "pyramid_num_stages": pyramid_num_stages,
                 "total_generated_latent_frames": total_generated_latent_frames,
                 "use_cfg_zero_star": bool(extra.get("use_cfg_zero_star", False)),
                 "use_zero_init": bool(extra.get("use_zero_init", True)),
@@ -806,6 +819,25 @@ class HeliosPipeline(
         if self.is_distilled and is_amplify_first_chunk:
             return num_steps * 2
         return num_steps
+
+    def _compute_total_denoise_steps(
+        self,
+        *,
+        num_latent_chunk: int,
+        num_steps: int,
+        is_enable_stage2: bool,
+        pyramid_num_stages: int,
+        pyramid_num_inference_steps_list: Sequence[int],
+        is_amplify_first_chunk: bool,
+    ) -> int:
+        if not is_enable_stage2:
+            return num_latent_chunk * int(num_steps)
+        stage_steps = [int(steps) for steps in pyramid_num_inference_steps_list[:pyramid_num_stages]]
+        return sum(
+            self._stage2_effective_num_steps(steps, is_amplify_first_chunk and k == 0)
+            for k in range(num_latent_chunk)
+            for steps in stage_steps
+        )
 
     def _set_stage2_timesteps(self, state: StepRequestState) -> None:
         extra = state.extra
@@ -1345,127 +1377,136 @@ class HeliosPipeline(
             attention_kwargs = {}
 
         vae_dtype = self.vae.dtype
+        total_denoise_steps = self._compute_total_denoise_steps(
+            num_latent_chunk=num_latent_chunk,
+            num_steps=num_steps,
+            is_enable_stage2=is_enable_stage2,
+            pyramid_num_stages=pyramid_num_stages,
+            pyramid_num_inference_steps_list=pyramid_num_inference_steps_list,
+            is_amplify_first_chunk=is_amplify_first_chunk,
+        )
 
         # Chunked denoising loop
-        for k in range(num_latent_chunk):
-            is_first_chunk = k == 0
-            is_second_chunk = k == 1
+        with denoise_progress_scope(total_denoise_steps):
+            for k in range(num_latent_chunk):
+                is_first_chunk = k == 0
+                is_second_chunk = k == 1
 
-            if keep_first_frame:
-                latents_history_long, latents_history_mid, latents_history_1x = history_latents[
-                    :, :, -num_history_latent_frames:
-                ].split(history_sizes, dim=2)
-                if image_latents is None and is_first_chunk:
-                    latents_prefix = torch.zeros(
-                        (
-                            batch_size,
-                            num_channels_latents,
-                            1,
-                            latents_history_1x.shape[-2],
-                            latents_history_1x.shape[-1],
-                        ),
-                        device=latents_history_1x.device,
-                        dtype=latents_history_1x.dtype,
-                    )
+                if keep_first_frame:
+                    latents_history_long, latents_history_mid, latents_history_1x = history_latents[
+                        :, :, -num_history_latent_frames:
+                    ].split(history_sizes, dim=2)
+                    if image_latents is None and is_first_chunk:
+                        latents_prefix = torch.zeros(
+                            (
+                                batch_size,
+                                num_channels_latents,
+                                1,
+                                latents_history_1x.shape[-2],
+                                latents_history_1x.shape[-1],
+                            ),
+                            device=latents_history_1x.device,
+                            dtype=latents_history_1x.dtype,
+                        )
+                    else:
+                        latents_prefix = image_latents
+                    latents_history_short = torch.cat([latents_prefix, latents_history_1x], dim=2)
                 else:
-                    latents_prefix = image_latents
-                latents_history_short = torch.cat([latents_prefix, latents_history_1x], dim=2)
-            else:
-                latents_history_long, latents_history_mid, latents_history_short = history_latents[
-                    :, :, -num_history_latent_frames:
-                ].split(history_sizes, dim=2)
+                    latents_history_long, latents_history_mid, latents_history_short = history_latents[
+                        :, :, -num_history_latent_frames:
+                    ].split(history_sizes, dim=2)
 
-            # Prepare noise for this chunk
-            latents = self.prepare_latents(
-                batch_size,
-                num_channels_latents,
-                height,
-                width,
-                window_num_frames,
-                dtype=torch.float32,
-                device=device,
-                generator=generator,
-                latents=None,
-            )
-
-            if not is_enable_stage2:
-                # Stage 1 only: single-stage denoising
-                patch_size = self.transformer.config.patch_size
-                image_seq_len = (latents.shape[-1] * latents.shape[-2] * latents.shape[-3]) // (
-                    patch_size[0] * patch_size[1] * patch_size[2]
-                )
-                sigmas = np.linspace(0.999, 0.0, num_steps + 1)[:-1]
-                mu = calculate_shift(image_seq_len)
-                self.scheduler.set_timesteps(num_steps, device=device, sigmas=sigmas, mu=mu)
-                timesteps = self.scheduler.timesteps
-                self._num_timesteps = len(timesteps)
-
-                latents = self._stage1_sample(
-                    latents=latents,
-                    prompt_embeds=prompt_embeds,
-                    negative_prompt_embeds=negative_prompt_embeds,
-                    timesteps=timesteps,
-                    guidance_scale=guidance_scale,
-                    indices_hidden_states=indices_hidden_states,
-                    indices_latents_history_short=indices_latents_history_short,
-                    indices_latents_history_mid=indices_latents_history_mid,
-                    indices_latents_history_long=indices_latents_history_long,
-                    latents_history_short=latents_history_short,
-                    latents_history_mid=latents_history_mid,
-                    latents_history_long=latents_history_long,
-                    attention_kwargs=attention_kwargs,
-                    transformer_dtype=dtype,
-                    use_cfg_zero_star=use_cfg_zero_star,
-                    use_zero_init=use_zero_init,
-                    zero_steps=zero_steps,
-                )
-            else:
-                # Stage 2: pyramid multi-stage denoising
-                latents = self._stage2_sample(
-                    latents=latents,
-                    pyramid_num_stages=pyramid_num_stages,
-                    pyramid_num_inference_steps_list=pyramid_num_inference_steps_list,
-                    prompt_embeds=prompt_embeds,
-                    negative_prompt_embeds=negative_prompt_embeds,
-                    guidance_scale=guidance_scale,
-                    indices_hidden_states=indices_hidden_states,
-                    indices_latents_history_short=indices_latents_history_short,
-                    indices_latents_history_mid=indices_latents_history_mid,
-                    indices_latents_history_long=indices_latents_history_long,
-                    latents_history_short=latents_history_short,
-                    latents_history_mid=latents_history_mid,
-                    latents_history_long=latents_history_long,
-                    attention_kwargs=attention_kwargs,
-                    transformer_dtype=dtype,
-                    is_amplify_first_chunk=is_amplify_first_chunk and is_first_chunk,
-                    use_cfg_zero_star=use_cfg_zero_star,
-                    use_zero_init=use_zero_init,
-                    zero_steps=zero_steps,
+                # Prepare noise for this chunk
+                latents = self.prepare_latents(
+                    batch_size,
+                    num_channels_latents,
+                    height,
+                    width,
+                    window_num_frames,
+                    dtype=torch.float32,
                     device=device,
                     generator=generator,
+                    latents=None,
                 )
 
-            if keep_first_frame and (
-                (is_first_chunk and image_latents is None) or (is_skip_first_chunk and is_second_chunk)
-            ):
-                image_latents = latents[:, :, 0:1, :, :]
+                if not is_enable_stage2:
+                    # Stage 1 only: single-stage denoising
+                    patch_size = self.transformer.config.patch_size
+                    image_seq_len = (latents.shape[-1] * latents.shape[-2] * latents.shape[-3]) // (
+                        patch_size[0] * patch_size[1] * patch_size[2]
+                    )
+                    sigmas = np.linspace(0.999, 0.0, num_steps + 1)[:-1]
+                    mu = calculate_shift(image_seq_len)
+                    self.scheduler.set_timesteps(num_steps, device=device, sigmas=sigmas, mu=mu)
+                    timesteps = self.scheduler.timesteps
+                    self._num_timesteps = len(timesteps)
 
-            total_generated_latent_frames += latents.shape[2]
-            history_latents = torch.cat([history_latents, latents], dim=2)
-            real_history_latents = history_latents[:, :, -total_generated_latent_frames:]
-            index_slice = (
-                slice(None),
-                slice(None),
-                slice(-num_latent_frames_per_chunk, None),
-            )
+                    latents = self._stage1_sample(
+                        latents=latents,
+                        prompt_embeds=prompt_embeds,
+                        negative_prompt_embeds=negative_prompt_embeds,
+                        timesteps=timesteps,
+                        guidance_scale=guidance_scale,
+                        indices_hidden_states=indices_hidden_states,
+                        indices_latents_history_short=indices_latents_history_short,
+                        indices_latents_history_mid=indices_latents_history_mid,
+                        indices_latents_history_long=indices_latents_history_long,
+                        latents_history_short=latents_history_short,
+                        latents_history_mid=latents_history_mid,
+                        latents_history_long=latents_history_long,
+                        attention_kwargs=attention_kwargs,
+                        transformer_dtype=dtype,
+                        use_cfg_zero_star=use_cfg_zero_star,
+                        use_zero_init=use_zero_init,
+                        zero_steps=zero_steps,
+                    )
+                else:
+                    # Stage 2: pyramid multi-stage denoising
+                    latents = self._stage2_sample(
+                        latents=latents,
+                        pyramid_num_stages=pyramid_num_stages,
+                        pyramid_num_inference_steps_list=pyramid_num_inference_steps_list,
+                        prompt_embeds=prompt_embeds,
+                        negative_prompt_embeds=negative_prompt_embeds,
+                        guidance_scale=guidance_scale,
+                        indices_hidden_states=indices_hidden_states,
+                        indices_latents_history_short=indices_latents_history_short,
+                        indices_latents_history_mid=indices_latents_history_mid,
+                        indices_latents_history_long=indices_latents_history_long,
+                        latents_history_short=latents_history_short,
+                        latents_history_mid=latents_history_mid,
+                        latents_history_long=latents_history_long,
+                        attention_kwargs=attention_kwargs,
+                        transformer_dtype=dtype,
+                        is_amplify_first_chunk=is_amplify_first_chunk and is_first_chunk,
+                        use_cfg_zero_star=use_cfg_zero_star,
+                        use_zero_init=use_zero_init,
+                        zero_steps=zero_steps,
+                        device=device,
+                        generator=generator,
+                    )
 
-            current_latents = real_history_latents[index_slice].to(vae_dtype) / latents_std + latents_mean
-            current_video = self.vae.decode(current_latents, return_dict=False)[0]
+                if keep_first_frame and (
+                    (is_first_chunk and image_latents is None) or (is_skip_first_chunk and is_second_chunk)
+                ):
+                    image_latents = latents[:, :, 0:1, :, :]
 
-            if history_video is None:
-                history_video = current_video
-            else:
-                history_video = torch.cat([history_video, current_video], dim=2)
+                total_generated_latent_frames += latents.shape[2]
+                history_latents = torch.cat([history_latents, latents], dim=2)
+                real_history_latents = history_latents[:, :, -total_generated_latent_frames:]
+                index_slice = (
+                    slice(None),
+                    slice(None),
+                    slice(-num_latent_frames_per_chunk, None),
+                )
+
+                current_latents = real_history_latents[index_slice].to(vae_dtype) / latents_std + latents_mean
+                current_video = self.vae.decode(current_latents, return_dict=False)[0]
+
+                if history_video is None:
+                    history_video = current_video
+                else:
+                    history_video = torch.cat([history_video, current_video], dim=2)
 
         if current_omni_platform.is_available():
             current_omni_platform.empty_cache()

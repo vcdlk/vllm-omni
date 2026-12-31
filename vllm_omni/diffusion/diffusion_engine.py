@@ -30,6 +30,7 @@ from vllm.v1.kv_cache_interface import KVCacheConfig
 from vllm_omni.diffusion.cancellation import RequestCancellationRegistry
 from vllm_omni.diffusion.data import (
     DIFFUSION_REQUEST_LIFECYCLE_KEY,
+    DIFFUSION_REQUEST_PROGRESS,
     DIFFUSION_REQUEST_STARTED,
     DiffusionOutput,
     DiffusionRequestAbortedError,
@@ -438,6 +439,8 @@ class DiffusionEngine:
     def _init_executor(self, od_config: OmniDiffusionConfig) -> None:
         executor_class = DiffusionExecutor.get_class(od_config)
         self.executor = executor_class(od_config)
+        if not self.step_execution:
+            self.executor.progress_callback = self._on_progress
         if od_config.streaming_output and not self.step_execution:
             self.executor.register_chunk_ready_handler(self._on_request_chunk_ready)
 
@@ -457,6 +460,8 @@ class DiffusionEngine:
             self.scheduler = StepScheduler()
         else:
             self.scheduler = RequestScheduler()
+        if isinstance(self.scheduler, StepScheduler):
+            self.scheduler.progress_callback = self._on_progress
         if kv_cache_config is None:
             self.scheduler.initialize(od_config)
         else:
@@ -911,6 +916,16 @@ class DiffusionEngine:
 
         # Engine is stopping: fail any RPCs still queued so callers don't hang.
         self._fail_pending_rpcs(RuntimeError("DiffusionEngine is shutting down."))
+
+    def _on_progress(self, request_ids: tuple[str, ...], percent: int) -> None:
+        for request_id in request_ids:
+            self._put_output(
+                request_id,
+                DiffusionOutput(
+                    finished=False,
+                    custom_output={DIFFUSION_REQUEST_LIFECYCLE_KEY: DIFFUSION_REQUEST_PROGRESS, "progress": percent},
+                ),
+            )
 
     def _emit_request_started_outputs(self, sched_output: DiffusionSchedulerOutput) -> None:
         """Notify opted-in callers when requests leave the scheduler queue."""

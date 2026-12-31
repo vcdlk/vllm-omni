@@ -373,9 +373,7 @@ class OmniDiffusionSamplingParams:
     # results
     output: torch.Tensor | None = None
 
-    # Internal control-plane event used by asynchronous APIs. When enabled,
-    # the diffusion engine emits a non-terminal output when the scheduler
-    # first admits this request for execution.
+    # Async media jobs opt into admission and best-effort denoising updates.
     emit_request_lifecycle: bool = False
 
     # Opt-in playback feedback for a single interactive video stream. The

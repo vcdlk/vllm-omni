@@ -125,6 +125,8 @@ job status becomes `completed`.
 The status changes to `in_progress` when the scheduler first selects the
 request for execution.
 
+Poll the job status for `progress` (0–100). Step execution and pipelines using `ProgressBarMixin` report best-effort denoising percentages. Updates can skip values or pause during later stages. Only a saved output reaches 100.
+
 `DELETE /v1/videos/{video_id}` issues a bounded engine abort
 (`VLLM_OMNI_ABORT_TIMEOUT`, default 2s), then cancels the frontend
 task. Cancellation cleanup is also bounded and best-effort: it confirms

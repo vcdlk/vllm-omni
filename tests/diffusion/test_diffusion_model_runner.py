@@ -593,9 +593,21 @@ class _ProgressBarPipeline(ProgressBarMixin):
 
 @pytest.mark.core_model
 @pytest.mark.cpu
+def test_progress_reporter_ignores_callback_failure():
+    from vllm_omni.diffusion.progress import ProgressReporter
+
+    send = Mock(side_effect=RuntimeError("progress unavailable"))
+    ProgressReporter(("job",), send).update(1, 4)
+    send.assert_called_once_with(("job",), 25)
+
+
+@pytest.mark.core_model
+@pytest.mark.cpu
 @pytest.mark.parametrize("requested_steps", [4, None])
 @pytest.mark.parametrize("enabled", [False, True])
 def test_request_forward_attaches_counted_denoise_steps(enabled, requested_steps, monkeypatch):
+    from vllm_omni.diffusion.progress import progress_transport
+
     runner = _make_runner(cache_backend=None, cache_backend_name="none")
     runner.od_config.enable_execution_summary = enabled
     runner.pipeline = _ProgressBarPipeline()
@@ -603,14 +615,18 @@ def test_request_forward_attaches_counted_denoise_steps(enabled, requested_steps
     request.sampling_params.num_inference_steps = requested_steps
     monkeypatch.setattr(model_runner_module, "set_forward_context", lambda **kwargs: real_set_forward_context())
 
-    result = runner._execute_request_list(
-        [request],
-        od_config=runner.od_config,
-        allow_single_output=True,
-        require_request_batch_support=False,
-        record_name="test_denoise_progress",
-        record_output_peak_memory=False,
-    )
+    request.sampling_params.emit_request_lifecycle = True
+    send = Mock()
+    with progress_transport(send):
+        result = runner._execute_request_list(
+            [request],
+            od_config=runner.od_config,
+            allow_single_output=True,
+            require_request_batch_support=False,
+            record_name="test_denoise_progress",
+            record_output_peak_memory=False,
+        )
+    assert send.call_args_list[0].args == ((request.request_id,), 25)
 
     output = result.get_request_output(request.request_id).result
     assert output.num_completed_steps == (3 if enabled else None)

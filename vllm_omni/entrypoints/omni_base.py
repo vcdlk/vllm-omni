@@ -23,6 +23,7 @@ from vllm.v1.engine.exceptions import EngineDeadError, EngineGenerateError
 from vllm_omni.config.omni_config import VllmOmniDiffusionStageConfig
 from vllm_omni.config.stage_config import merge_sampling_constraints
 from vllm_omni.config.watermarking import WatermarkConfig
+from vllm_omni.diffusion.data import is_diffusion_lifecycle_output
 from vllm_omni.engine.messages import (
     EngineQueueMessage,
     ErrorMessage,
@@ -639,6 +640,17 @@ class OmniBase(PDDisaggregationMixin):
     ) -> OmniRequestOutput | None:
         req_id = result.request_id
         engine_outputs = result.engine_outputs
+        if is_diffusion_lifecycle_output(engine_outputs):
+            stage_meta = self.engine.get_stage_metadata(stage_id)
+            output_type = getattr(engine_outputs, "final_output_type", stage_meta.final_output_type)
+            return OmniRequestOutput.from_stage_output(
+                engine_outputs,
+                request_id=req_id or "",
+                finished=False,
+                stage_id=stage_id,
+                replica_id=result.replica_id,
+                final_output_type=output_type,
+            )
         stage_durations = getattr(engine_outputs, "stage_durations", {})
         peak_memory_mb = getattr(engine_outputs, "peak_memory_mb", 0.0)
 

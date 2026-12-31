@@ -14,20 +14,25 @@ from contextvars import ContextVar
 import torch
 from tqdm.auto import tqdm
 
+from vllm_omni.diffusion.progress import ProgressReporter
+
+_reporter: ContextVar[ProgressReporter | None] = ContextVar("denoise_progress", default=None)
 _step_counter: ContextVar[list | None] = ContextVar("denoise_step_counter", default=None)
 
 
 @contextmanager
-def count_denoise_steps(enabled: bool = True) -> Iterator[list | None]:
+def count_denoise_steps(enabled: bool = True, reporter: ProgressReporter | None = None) -> Iterator[list | None]:
     """Count the steps denoising loops complete through ``progress_bar``; ``[None]`` if no loop uses one."""
-    if not enabled:
+    if not enabled and reporter is None:
         yield None
         return
     counter = [None]
     token = _step_counter.set(counter)
+    progress_token = _reporter.set(reporter)
     try:
-        yield counter
+        yield counter if enabled else None
     finally:
+        _reporter.reset(progress_token)
         _step_counter.reset(token)
 
 
@@ -40,10 +45,18 @@ class _CountingTqdm(tqdm):
         super().__init__(*args, **kwargs)
         self._counter = counter
         counter[0] = counter[0] or 0
+        self._reporter = _reporter.get()
+        self._completed = 0
+
+    def _advance(self, n):
+        self._counter[0] += n
+        if self._reporter is not None:
+            self._completed += n
+            self._reporter.advance_bar(n, bar_completed=self._completed, bar_total=self.total)
 
     def update(self, n=1):
         if not self._iterating:
-            self._counter[0] += n
+            self._advance(n)
         return super().update(n)
 
     def __iter__(self):
@@ -51,7 +64,7 @@ class _CountingTqdm(tqdm):
         try:
             for obj in super().__iter__():
                 yield obj
-                self._counter[0] += 1
+                self._advance(1)
         finally:
             self._iterating = False
 

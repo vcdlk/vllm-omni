@@ -16,6 +16,7 @@ from vllm.entrypoints.serve import create_error_response
 from vllm.logger import init_logger
 from vllm.v1.engine.exceptions import EngineDeadError, EngineGenerateError
 
+from vllm_omni.diffusion.data import DIFFUSION_REQUEST_LIFECYCLE_KEY, DIFFUSION_REQUEST_PROGRESS
 from vllm_omni.entrypoints.openai import stores
 from vllm_omni.entrypoints.openai.protocol.jobs import (
     ImageJobDeleteResponse,
@@ -146,6 +147,23 @@ async def run_generation_job(
     finally:
         if cleanup_resources is not None:
             cleanup_resources()
+
+
+async def consume_job_progress(job_id: str, output: object) -> bool:
+    """Consume intermediate events without treating them as generated media."""
+    custom = getattr(output, "custom_output", None)
+    if not isinstance(custom, dict) or custom.get(DIFFUSION_REQUEST_LIFECYCLE_KEY) != DIFFUSION_REQUEST_PROGRESS:
+        return False
+    percent = custom.get("progress")
+    job = await stores.JOB_STORE.get(job_id)
+    if (
+        job is not None
+        and job.status == VideoGenerationStatus.IN_PROGRESS
+        and isinstance(percent, int)
+        and job.progress < percent < 100
+    ):
+        await stores.JOB_STORE.update_fields(job_id, {"progress": percent})
+    return True
 
 
 async def get_media_job(

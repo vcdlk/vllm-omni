@@ -15,7 +15,12 @@ from vllm.logger import init_logger
 
 from vllm_omni.diffusion.data import is_diffusion_request_started_output
 from vllm_omni.entrypoints.openai import stores
-from vllm_omni.entrypoints.openai.generation_jobs import register_job, run_generation_job, save_job_output
+from vllm_omni.entrypoints.openai.generation_jobs import (
+    consume_job_progress,
+    register_job,
+    run_generation_job,
+    save_job_output,
+)
 from vllm_omni.entrypoints.openai.protocol.images import ImageGenerationResponse
 from vllm_omni.entrypoints.openai.protocol.jobs import ImageJobResponse
 from vllm_omni.entrypoints.openai.protocol.videos import VideoGenerationStatus, file_extension
@@ -39,6 +44,8 @@ class ImageJobContext:
     async def consume_lifecycle(self, output: object) -> bool:
         if is_diffusion_request_started_output(output):
             await self.mark_started()
+            return True
+        if await consume_job_progress(self.job_id, output):
             return True
         if getattr(output, "finished", False) and any(
             getattr(item, "finish_reason", None) == "abort" for item in iter_request_output_items(output)

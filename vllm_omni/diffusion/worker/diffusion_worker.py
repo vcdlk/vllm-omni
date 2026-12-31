@@ -82,6 +82,7 @@ from vllm_omni.diffusion.ipc import (
     payload_carries_typed_media,
 )
 from vllm_omni.diffusion.lora.manager import DiffusionLoRAManager, LoRABackend
+from vllm_omni.diffusion.progress import progress_transport
 from vllm_omni.diffusion.registry import get_diffusion_ir_op_priority_func
 from vllm_omni.diffusion.request import OmniDiffusionRequest
 from vllm_omni.diffusion.request_streaming import request_chunk_transport
@@ -2200,6 +2201,12 @@ class WorkerProc:
         )
         return wrapper
 
+    def _try_progress(self, request_ids: tuple[str, ...], percent: int) -> None:
+        # Reuse the output thread for serialization and IPC. Never build a progress backlog.
+        output_queue = self._async_output_queue
+        if output_queue is not None and output_queue.empty():
+            output_queue.put_nowait(AsyncDiffusionOutput(kind=AsyncOutputKind.PROGRESS, result=(request_ids, percent)))
+
     def _enqueue_result(self, msg: Any) -> None:
         """Serialize writes to the single-writer result queue."""
         with self._result_mq_lock:
@@ -2279,6 +2286,16 @@ class WorkerProc:
             item = output_queue.get()
             if item is None:
                 break
+            if isinstance(item, AsyncDiffusionOutput) and item.kind == AsyncOutputKind.PROGRESS:
+                try:
+                    with self._result_mq_lock:
+                        if self.result_mq is not None:
+                            self.result_mq.enqueue(item, timeout=0)
+                except TimeoutError:
+                    pass
+                except Exception:
+                    logger.warning_once("Failed to send diffusion progress")
+                continue
             job = _coerce_async_output_job(item)
             try:
                 # Cross-stream ordering: wait for default stream to finish
@@ -2393,7 +2410,7 @@ class WorkerProc:
         factory = self._make_emit_chunk if should_reply and self.result_mq is not None else None
         forward_error: BaseException | None = None
         try:
-            with request_chunk_transport(factory):
+            with request_chunk_transport(factory), progress_transport(self._try_progress if should_reply else None):
                 yield
         except BaseException as exc:
             forward_error = exc

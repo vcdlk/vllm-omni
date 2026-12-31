@@ -675,6 +675,101 @@ def test_move_to_cpu_handles_typed_video_media(wrapper):
     assert tensor.requires_grad
 
 
+def test_ray_progress_transport_failure_is_optional(monkeypatch):
+    executor, scheduled = _make_request_executor(monkeypatch, ["prompt"])
+    executor.progress_callback = Mock()
+    scheduled.scheduled_new_reqs[0].req.sampling_params.emit_request_lifecycle = True
+    executor._init_chunk_streaming = Mock(side_effect=ImportError("queue unavailable"))
+
+    executor._ensure_progress_transport(scheduled)
+
+    executor._init_chunk_streaming.assert_called_once_with()
+    assert executor._chunk_queue is None
+
+
+def test_ray_progress_transport_partial_init_rolls_back_and_retries(monkeypatch):
+    executor, scheduled = _make_request_executor(monkeypatch, ["prompt"])
+    worker_0 = Mock()
+    worker_1 = Mock()
+    executor.workers = [
+        ray_module._RayWorkerMetadata(worker=worker_0, rank=0),
+        ray_module._RayWorkerMetadata(worker=worker_1, rank=1),
+    ]
+    executor.progress_callback = Mock()
+    executor._resources = ray_module._RayExecutorResources(workers=executor.workers)
+    executor._chunk_pump_stop = threading.Event()
+    executor._chunk_pump_thread = None
+    executor._closed = False
+    scheduled.scheduled_new_reqs[0].req.sampling_params.emit_request_lifecycle = True
+
+    created_queues = []
+
+    def fake_queue(maxsize=0):
+        q = Mock()
+        q.maxsize = maxsize
+        q.get.side_effect = ray_module.RayQueueEmpty if ray_module.RayQueueEmpty is not None else TimeoutError
+        created_queues.append(q)
+        return q
+
+    monkeypatch.setattr(ray_module, "RayQueue", fake_queue)
+    worker_1.set_chunk_queue.remote.side_effect = RuntimeError("worker attach failed")
+
+    executor._ensure_progress_transport(scheduled)
+
+    assert executor._chunk_queue is None
+    assert executor._resources.chunk_queue is None
+    assert executor._chunk_pump_thread is None
+    created_queues[0].shutdown.assert_called_once_with(force=True)
+    assert worker_0.set_chunk_queue.remote.call_args_list[-1].args == (None,)
+
+    # Subsequent attempt succeeds once worker attachment recovers.
+    worker_1.set_chunk_queue.remote.side_effect = None
+    executor._ensure_progress_transport(scheduled)
+    try:
+        assert executor._chunk_queue is created_queues[1]
+        assert executor._resources.chunk_queue is created_queues[1]
+        assert executor._chunk_pump_thread is not None
+        assert executor._chunk_pump_thread.is_alive()
+    finally:
+        executor._chunk_pump_stop.set()
+        if executor._chunk_pump_thread is not None:
+            executor._chunk_pump_thread.join(timeout=2)
+
+
+def test_ray_progress_does_not_wait_for_queue_or_enable_chunk_streaming():
+    from vllm_omni.diffusion.progress import ProgressReporter
+
+    actor = ray_module.RayDiffusionWorkerWrapper(0)
+    actor.worker = Mock()
+    actor.worker.od_config = SimpleNamespace(streaming_output=False)
+    queue = Mock()
+    actor.set_chunk_queue(queue)
+    release = threading.Event()
+    queue.put_nowait.side_effect = lambda msg: release.wait(5)
+    req = SimpleNamespace(request_id="job", sampling_params=SimpleNamespace(emit_request_lifecycle=True))
+
+    def execute(method):
+        reporter = ProgressReporter.for_batch([req])
+        reporter.update(1, 2)
+        actor._try_progress(("job",), 99)
+        return DiffusionOutput(finished=True)
+
+    actor.worker.execute_method.side_effect = execute
+    try:
+        result = actor.execute_rpc("execute_model", output_rank=0)
+        assert result["result"].finished
+        assert not actor._pending_progress.done()
+    finally:
+        release.set()
+        actor.shutdown()
+    actor._pending_progress.result(timeout=2)
+    queue.put_nowait.assert_called_once()
+    msg = queue.put_nowait.call_args.args[0]
+    assert msg.kind == ray_module.AsyncOutputKind.PROGRESS
+    assert msg.result == (("job",), 50)
+    queue.put.assert_not_called()
+
+
 def test_ray_wrapper_emits_chunk_ready_onto_queue_before_rpc_returns():
     from vllm_omni.diffusion.data import AsyncOutputKind
     from vllm_omni.diffusion.request_streaming import get_emit_chunk, request_chunk_emitter

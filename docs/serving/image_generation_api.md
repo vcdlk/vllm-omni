@@ -204,7 +204,7 @@ With `response_format: "file"`, a single image downloads directly. Multiple imag
 
 ### Status and Storage
 
-Jobs progress from `queued` to `in_progress` and then `completed` or `failed`. The server sets `progress` to 100 after saving the output. Intermediate percentages are unavailable. A failed status query returns the job record with the stored error's HTTP status. Downloads return 404 for unfinished or missing jobs and 422 for failed jobs. An aborted generation or an empty image result fails the job without publishing a file.
+Jobs progress from `queued` to `in_progress` and then `completed` or `failed`. Poll the job status for `progress` (0–100). Step execution and pipelines using `ProgressBarMixin` report best-effort denoising percentages. Updates can skip values or pause during later stages. Only a saved output reaches 100. A failed status query returns the job record with the stored error's HTTP status. Downloads return 404 for unfinished or missing jobs and 422 for failed jobs. An aborted generation or an empty image result fails the job without publishing a file.
 
 If the engine cannot confirm cancellation while the job is active, or cleanup is still in progress, DELETE returns 409. Check the job status and retry deletion using the same ID.
 

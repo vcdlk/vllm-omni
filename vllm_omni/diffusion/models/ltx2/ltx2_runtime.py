@@ -26,6 +26,7 @@ from vllm_omni.diffusion.distributed.parallel_state import (
 from vllm_omni.diffusion.models.interface import SupportsComponentDiscovery
 from vllm_omni.diffusion.models.progress_bar import ProgressBarMixin
 from vllm_omni.diffusion.profiler.diffusion_pipeline_profiler import DiffusionPipelineProfilerMixin
+from vllm_omni.diffusion.progress import denoise_progress_scope
 from vllm_omni.diffusion.worker.request_batch import DiffusionRequestBatch, split_diffusion_output_by_request
 from vllm_omni.platforms import current_omni_platform
 
@@ -410,9 +411,10 @@ class LTXRuntime(
         """Execute one- and multi-phase recipes through the same control flow."""
         phase_results: list[LTXPhaseResult] = []
         prompt_context = None
+        phase_sigmas_list: list[list[float] | None] = []
         for phase_index, phase_recipe in enumerate(self.pipeline_recipe.phases):
             override_sigmas = None if request_phase_sigmas is None else request_phase_sigmas[phase_index]
-            phase_sigmas = (
+            phase_sigmas_list.append(
                 override_sigmas
                 if override_sigmas is not None
                 else (
@@ -421,32 +423,50 @@ class LTXRuntime(
                     else (list(phase_recipe.sigmas) if phase_recipe.sigmas is not None else None)
                 )
             )
-            self._enter_phase(phase_recipe)
-            with self._profile_phase_method("_build_phase_inputs", phase_recipe.name):
-                phase_inputs = self._build_phase_inputs(
-                    request_inputs,
-                    phase_recipe,
-                    phase_results[-1] if phase_results else None,
-                )
-            if phase_sigmas is not None:
-                phase_inputs = replace(phase_inputs, num_inference_steps=len(phase_sigmas) - 1)
-            noise_scale = phase_recipe.noise_scale
-            if override_sigmas is not None and phase_recipe.input_transform == "spatial_upsample":
-                noise_scale = float(override_sigmas[0])
-            with self._profile_phase_method("run_phase", phase_recipe.name):
-                phase_result = self.run_phase(
-                    req,
-                    phase_inputs,
-                    noise_scale=noise_scale,
-                    sigmas=phase_sigmas,
-                    timesteps=None,
-                    attention_kwargs=None,
-                    phase_recipe=phase_recipe,
-                    image=image,
-                    prompt_context=prompt_context,
-                )
-            phase_results.append(phase_result)
-            prompt_context = phase_result.forward_context.prompt_context
+        if len(self.pipeline_recipe.phases) > 1:
+            phase_step_counts = [
+                max(len(phase_sigmas) - 1, 0)
+                if phase_sigmas is not None
+                else (phase_recipe.num_inference_steps or request_inputs.num_inference_steps)
+                for phase_recipe, phase_sigmas in zip(self.pipeline_recipe.phases, phase_sigmas_list, strict=True)
+            ]
+            total_denoise_steps = (
+                sum(phase_step_counts) if all(steps is not None and steps > 0 for steps in phase_step_counts) else None
+            )
+            progress_scope = denoise_progress_scope(total_denoise_steps)
+        else:
+            progress_scope = nullcontext()
+
+        with progress_scope:
+            for phase_index, phase_recipe in enumerate(self.pipeline_recipe.phases):
+                override_sigmas = None if request_phase_sigmas is None else request_phase_sigmas[phase_index]
+                phase_sigmas = phase_sigmas_list[phase_index]
+                self._enter_phase(phase_recipe)
+                with self._profile_phase_method("_build_phase_inputs", phase_recipe.name):
+                    phase_inputs = self._build_phase_inputs(
+                        request_inputs,
+                        phase_recipe,
+                        phase_results[-1] if phase_results else None,
+                    )
+                if phase_sigmas is not None:
+                    phase_inputs = replace(phase_inputs, num_inference_steps=len(phase_sigmas) - 1)
+                noise_scale = phase_recipe.noise_scale
+                if override_sigmas is not None and phase_recipe.input_transform == "spatial_upsample":
+                    noise_scale = float(override_sigmas[0])
+                with self._profile_phase_method("run_phase", phase_recipe.name):
+                    phase_result = self.run_phase(
+                        req,
+                        phase_inputs,
+                        noise_scale=noise_scale,
+                        sigmas=phase_sigmas,
+                        timesteps=None,
+                        attention_kwargs=None,
+                        phase_recipe=phase_recipe,
+                        image=image,
+                        prompt_context=prompt_context,
+                    )
+                phase_results.append(phase_result)
+                prompt_context = phase_result.forward_context.prompt_context
 
         final_context = phase_results[-1].forward_context
         output_phase = LTXPhaseResult(

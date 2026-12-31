@@ -973,6 +973,8 @@ class MultiprocDiffusionExecutor(AsyncOutputFutureMixin, DiffusionExecutor):
                         try_set_exception(fut, RuntimeError(msg.error))
                     else:
                         try_set_result(fut, msg)
+            elif msg.kind == AsyncOutputKind.PROGRESS:
+                self._deliver_progress(msg.result)
             elif msg.kind == AsyncOutputKind.CHUNK_READY:
                 self._deliver_chunk_ready(msg)
             elif msg.kind == AsyncOutputKind.OUTPUT_READY:

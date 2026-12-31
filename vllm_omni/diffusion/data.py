@@ -2316,6 +2316,15 @@ class OmniDiffusionConfig:
 
 DIFFUSION_REQUEST_LIFECYCLE_KEY = "_diffusion_request_lifecycle"
 DIFFUSION_REQUEST_STARTED = "started"
+DIFFUSION_REQUEST_PROGRESS = "progress"
+
+
+def is_diffusion_lifecycle_output(output: Any) -> bool:
+    custom = getattr(output, "custom_output", None)
+    return isinstance(custom, dict) and custom.get(DIFFUSION_REQUEST_LIFECYCLE_KEY) in (
+        DIFFUSION_REQUEST_STARTED,
+        DIFFUSION_REQUEST_PROGRESS,
+    )
 
 
 def is_diffusion_request_started_output(output: Any) -> bool:
@@ -2564,6 +2573,7 @@ class AsyncOutputKind(Enum):
     COMPUTE_DONE = "compute_done"
     OUTPUT_READY = "output_ready"
     CHUNK_READY = "chunk_ready"
+    PROGRESS = "progress"  # result=(request_ids, percent), never resolves a compute RPC
 
 
 @dataclass
